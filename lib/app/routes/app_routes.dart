@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/about/presentation/about_us_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/registration_screen.dart';
 import '../../features/children_rights/presentation/children_rights_screen.dart';
@@ -41,6 +42,7 @@ class AppRoutes {
   static const String complaintGuidance = '/complaint-guidance';
   static const String faqs = '/faqs';
   static const String profileSettings = '/profile-settings';
+  static const String aboutUs = '/about';
   static const String topicList = '/topics';
   static const String topicDetail = '/topic-detail';
   static const String helplines = '/helplines';
@@ -125,6 +127,11 @@ class AppRoutes {
       case profileSettings:
         return MaterialPageRoute<void>(
           builder: (_) => const ProfileSettingsScreen(),
+          settings: settings,
+        );
+      case aboutUs:
+        return MaterialPageRoute<void>(
+          builder: (_) => const AboutUsScreen(),
           settings: settings,
         );
       case topicList:

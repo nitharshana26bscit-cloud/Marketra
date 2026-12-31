@@ -451,6 +451,16 @@ void main() {
       await tester.pumpAndSettle();
       final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
       expect(app.themeMode, equals(ThemeMode.dark));
+
+      // Open About Us from Profile & Settings
+      await tester.scrollUntilVisible(find.text('About Us'), 200);
+      await tester.tap(find.text('About Us'));
+      await tester.pumpAndSettle();
+      expect(find.text('Making Legal Awareness Easier'), findsOneWidget);
+      expect(
+        find.text('Organizing Marketplace Dispute Records'),
+        findsOneWidget,
+      );
     },
   );
 

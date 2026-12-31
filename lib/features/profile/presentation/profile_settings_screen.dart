@@ -171,6 +171,16 @@ class ProfileSettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Card(
+            child: ListTile(
+              leading: const Icon(Icons.info_outline_rounded),
+              title: Text(s.aboutUs),
+              subtitle: Text(s.aboutUsSub),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.pushNamed(context, AppRoutes.aboutUs),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(

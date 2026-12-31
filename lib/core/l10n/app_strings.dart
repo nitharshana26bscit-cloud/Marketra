@@ -149,4 +149,9 @@ class AppStrings {
   String get saveChanges => t('Save Changes', 'மாற்றங்களைச் சேமி');
   String get guestMode =>
       t('Guest mode • Not signed in', 'விருந்தினர் பயன்முறை • உள்நுழையவில்லை');
+  String get aboutUs => t('About Us', 'எங்களைப் பற்றி');
+  String get aboutUsSub => t(
+        'Marketra mission, legal awareness & dispute tracking',
+        'மார்க்கெட்ரா நோக்கம், சட்ட விழிப்புணர்வு & புகார் பதிவுகள்',
+      );
 }
