@@ -46,9 +46,21 @@ class TopicListScreen extends StatelessWidget {
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  topic.statuteRef,
-                  style: TextStyle(color: category.accentColor),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      topic.statuteRef,
+                      style: TextStyle(color: category.accentColor),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Jurisdiction: ${topic.jurisdiction}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               trailing: const Icon(Icons.chevron_right_rounded),

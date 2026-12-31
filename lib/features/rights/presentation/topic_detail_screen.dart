@@ -47,12 +47,37 @@ class TopicDetailScreen extends StatelessWidget {
               color: theme.colorScheme.primary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Text(
-              topic.statuteRef,
-              style: theme.textTheme.labelLarge?.copyWith(
-                color: theme.colorScheme.primary,
-                fontWeight: FontWeight.w700,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  topic.statuteRef,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.public_rounded,
+                      size: 16,
+                      color: theme.colorScheme.secondary,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        'Jurisdiction: ${topic.jurisdiction}',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: Colors.grey.shade800,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 16),
@@ -71,6 +96,57 @@ class TopicDetailScreen extends StatelessWidget {
             title: 'What You Can Do',
             icon: Icons.checklist_rounded,
             items: topic.actionSteps,
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.account_balance_rounded,
+                        size: 18,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Official Source',
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  ActionChip(
+                    avatar: Icon(
+                      Icons.link_rounded,
+                      size: 16,
+                      color: theme.colorScheme.primary,
+                    ),
+                    label: Text(topic.officialSource.label),
+                    tooltip: 'Copy ${topic.officialSource.url}',
+                    onPressed: () {
+                      Clipboard.setData(
+                        ClipboardData(text: topic.officialSource.url),
+                      );
+                      ScaffoldMessenger.of(context)
+                        ..clearSnackBars()
+                        ..showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Copied official link: ${topic.officialSource.url}',
+                            ),
+                          ),
+                        );
+                    },
+                  ),
+                ],
+              ),
+            ),
           ),
           if (topic.helplineNumber != null) ...[
             const SizedBox(height: 20),

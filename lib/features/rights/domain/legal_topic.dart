@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'basic_right.dart';
+
 /// A high-level legal awareness category in India.
 class LegalCategory {
   const LegalCategory({
@@ -25,6 +27,8 @@ class LegalTopic {
     required this.id,
     required this.title,
     required this.statuteRef,
+    required this.jurisdiction,
+    required this.officialSource,
     required this.summary,
     required this.keyRights,
     required this.actionSteps,
@@ -34,6 +38,8 @@ class LegalTopic {
   final String id;
   final String title;
   final String statuteRef;
+  final String jurisdiction;
+  final OfficialSource officialSource;
   final String summary;
   final List<String> keyRights;
   final List<String> actionSteps;

@@ -271,11 +271,28 @@ void main() {
       );
       expect(find.text('Legal Awareness Categories'), findsOneWidget);
 
-      // Navigate to Saved tab
+      // Navigate to Saved tab and open a topic detail to verify jurisdiction & official source
       await tester.tap(find.text('Saved'));
       await tester.pumpAndSettle();
       expect(find.text('Saved Items (1)'), findsOneWidget);
       expect(find.text('Filing an FIR & Zero FIR'), findsOneWidget);
+
+      await tester.tap(find.text('Filing an FIR & Zero FIR'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Jurisdiction: Central • All of India (Police Stations & Magistrates)',
+        ),
+        findsOneWidget,
+      );
+      await tester.scrollUntilVisible(find.text('Official Source'), 200);
+      expect(find.text('Official Source'), findsOneWidget);
+      expect(
+        find.text('Ministry of Home Affairs (Criminal Laws)'),
+        findsOneWidget,
+      );
+      await tester.pageBack();
+      await tester.pumpAndSettle();
 
       // Navigate to Disputes tab
       await tester.tap(find.text('Disputes'));
