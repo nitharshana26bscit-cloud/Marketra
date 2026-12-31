@@ -5,6 +5,7 @@ import '../../features/auth/presentation/registration_screen.dart';
 import '../../features/helplines/presentation/helplines_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/rights/domain/legal_topic.dart';
+import '../../features/rights/presentation/basic_rights_screen.dart';
 import '../../features/rights/presentation/search_screen.dart';
 import '../../features/rights/presentation/topic_detail_screen.dart';
 import '../../features/rights/presentation/topic_list_screen.dart';
@@ -19,6 +20,7 @@ class AppRoutes {
   static const String register = '/register';
   static const String home = '/home';
   static const String search = '/search';
+  static const String basicRights = '/basic-rights';
   static const String topicList = '/topics';
   static const String topicDetail = '/topic-detail';
   static const String helplines = '/helplines';
@@ -48,6 +50,11 @@ class AppRoutes {
       case search:
         return MaterialPageRoute<void>(
           builder: (_) => const SearchScreen(),
+          settings: settings,
+        );
+      case basicRights:
+        return MaterialPageRoute<void>(
+          builder: (_) => const BasicRightsScreen(),
           settings: settings,
         );
       case topicList:

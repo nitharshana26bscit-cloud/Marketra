@@ -5,7 +5,9 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/state/app_state.dart';
 import '../../../shared/widgets/category_card.dart';
 import '../../disputes/domain/dispute_record.dart';
+import '../../rights/data/basic_rights_data.dart';
 import '../../rights/data/legal_topics_data.dart';
+import '../../rights/presentation/basic_rights_screen.dart';
 
 /// Main dashboard displaying quick navigation, a live summary of the user's
 /// marketplace dispute records, and all Indian legal awareness categories.
@@ -84,6 +86,30 @@ class DashboardScreen extends StatelessWidget {
           onTap: () => Navigator.pushNamed(context, AppRoutes.helplines),
         ),
         const SizedBox(height: 20),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Basic Rights',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            TextButton(
+              onPressed: () =>
+                  Navigator.pushNamed(context, AppRoutes.basicRights),
+              child: const Text('See all'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        ...kBasicRights.take(2).map(
+              (right) => Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: BasicRightCard(right: right),
+              ),
+            ),
+        const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

@@ -117,9 +117,35 @@ void main() {
       expect(find.text('Search Results (1)'), findsOneWidget);
       expect(find.text('How to File an RTI Application'), findsOneWidget);
 
-      // Return to Home and scroll to Legal Awareness Categories
+      // Return to Home and scroll to Basic Rights & Legal Awareness Categories
       await tester.pageBack();
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Basic Rights'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Basic Rights'), findsOneWidget);
+      expect(find.text('Equality & Personal Liberty'), findsOneWidget);
+
+      await tester.tap(find.text('See all'));
+      await tester.pumpAndSettle();
+      expect(find.text('Basic Rights in India'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('RTI Online Portal'), 200);
+      await tester.drag(find.byType(ListView), const Offset(0, -150));
+      await tester.pumpAndSettle();
+      expect(find.text('RTI Online Portal'), findsOneWidget);
+
+      await tester.tap(find.text('RTI Online Portal'));
+      await tester.pump();
+      expect(
+        find.text('Copied official link: https://rtionline.gov.in/'),
+        findsOneWidget,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
       await tester.scrollUntilVisible(
         find.text('Legal Awareness Categories'),
         200,
