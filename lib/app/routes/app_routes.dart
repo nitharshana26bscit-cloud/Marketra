@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/registration_screen.dart';
+import '../../features/children_rights/presentation/children_rights_screen.dart';
 import '../../features/consumer/presentation/consumer_rights_screen.dart';
 import '../../features/helplines/presentation/helplines_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
@@ -11,7 +12,6 @@ import '../../features/rights/presentation/search_screen.dart';
 import '../../features/rights/presentation/topic_detail_screen.dart';
 import '../../features/rights/presentation/topic_list_screen.dart';
 import '../../features/welcome/presentation/welcome_screen.dart';
-import '../../features/women_rights/presentation/women_rights_screen.dart';
 import '../../features/women_rights/presentation/women_rights_screen.dart';
 
 /// Centralized named route definitions for Marketra.
@@ -26,7 +26,7 @@ class AppRoutes {
   static const String basicRights = '/basic-rights';
   static const String consumerRights = '/consumer-rights';
   static const String womenRights = '/women-rights';
-  static const String womenRights = '/women-rights';
+  static const String childrenRights = '/children-rights';
   static const String topicList = '/topics';
   static const String topicDetail = '/topic-detail';
   static const String helplines = '/helplines';
@@ -73,9 +73,9 @@ class AppRoutes {
           builder: (_) => const WomenRightsScreen(),
           settings: settings,
         );
-      case womenRights:
+      case childrenRights:
         return MaterialPageRoute<void>(
-          builder: (_) => const WomenRightsScreen(),
+          builder: (_) => const ChildrenRightsScreen(),
           settings: settings,
         );
       case topicList:

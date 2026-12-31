@@ -180,13 +180,35 @@ void main() {
       await tester.tap(find.text("Women's Rights"));
       await tester.pumpAndSettle();
       expect(find.text('Women Helpline: 181 (24×7)'), findsOneWidget);
-      expect(find.text('Protection Against Domestic Violence'), findsOneWidget);
+      expect(find.text('Constitutional Guarantees'), findsOneWidget);
       expect(find.text('National Commission for Women'), findsOneWidget);
 
       await tester.tap(find.text('National Commission for Women'));
       await tester.pumpAndSettle();
       expect(
         find.text('Copied official link: https://www.ncw.gov.in/'),
+        findsOneWidget,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // Open Children's Rights section
+      await tester.scrollUntilVisible(
+        find.text("Children's Rights"),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text("Children's Rights"));
+      await tester.pumpAndSettle();
+      expect(find.text('Childline India: 1098 (24×7)'), findsOneWidget);
+      expect(find.text('Right to Free & Compulsory Education'), findsOneWidget);
+      expect(find.text('NCPCR Child Rights Portal'), findsOneWidget);
+
+      await tester.tap(find.text('NCPCR Child Rights Portal'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Copied official link: https://ncpcr.gov.in/'),
         findsOneWidget,
       );
 

@@ -159,6 +159,31 @@ class DashboardScreen extends StatelessWidget {
             onTap: () => Navigator.pushNamed(context, AppRoutes.womenRights),
           ),
         ),
+        const SizedBox(height: 10),
+        Card(
+          child: ListTile(
+            leading: Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFF0369A1).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.child_care_rounded,
+                color: Color(0xFF0369A1),
+              ),
+            ),
+            title: const Text(
+              "Children's Rights",
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: const Text(
+              'RTE education, child labour, POCSO & official links',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.pushNamed(context, AppRoutes.childrenRights),
+          ),
+        ),
         const SizedBox(height: 16),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
