@@ -171,6 +171,28 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
 
+      // Open Women's Rights section
+      await tester.scrollUntilVisible(
+        find.text("Women's Rights"),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text("Women's Rights"));
+      await tester.pumpAndSettle();
+      expect(find.text('Women Helpline: 181 (24×7)'), findsOneWidget);
+      expect(find.text('Protection Against Domestic Violence'), findsOneWidget);
+      expect(find.text('National Commission for Women'), findsOneWidget);
+
+      await tester.tap(find.text('National Commission for Women'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Copied official link: https://www.ncw.gov.in/'),
+        findsOneWidget,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
       await tester.scrollUntilVisible(
         find.text('Legal Awareness Categories'),
         200,

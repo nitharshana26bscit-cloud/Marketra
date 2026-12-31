@@ -11,6 +11,8 @@ import '../../features/rights/presentation/search_screen.dart';
 import '../../features/rights/presentation/topic_detail_screen.dart';
 import '../../features/rights/presentation/topic_list_screen.dart';
 import '../../features/welcome/presentation/welcome_screen.dart';
+import '../../features/women_rights/presentation/women_rights_screen.dart';
+import '../../features/women_rights/presentation/women_rights_screen.dart';
 
 /// Centralized named route definitions for Marketra.
 class AppRoutes {
@@ -23,6 +25,8 @@ class AppRoutes {
   static const String search = '/search';
   static const String basicRights = '/basic-rights';
   static const String consumerRights = '/consumer-rights';
+  static const String womenRights = '/women-rights';
+  static const String womenRights = '/women-rights';
   static const String topicList = '/topics';
   static const String topicDetail = '/topic-detail';
   static const String helplines = '/helplines';
@@ -62,6 +66,16 @@ class AppRoutes {
       case consumerRights:
         return MaterialPageRoute<void>(
           builder: (_) => const ConsumerRightsScreen(),
+          settings: settings,
+        );
+      case womenRights:
+        return MaterialPageRoute<void>(
+          builder: (_) => const WomenRightsScreen(),
+          settings: settings,
+        );
+      case womenRights:
+        return MaterialPageRoute<void>(
+          builder: (_) => const WomenRightsScreen(),
           settings: settings,
         );
       case topicList:

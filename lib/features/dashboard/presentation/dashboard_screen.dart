@@ -134,6 +134,31 @@ class DashboardScreen extends StatelessWidget {
             onTap: () => Navigator.pushNamed(context, AppRoutes.consumerRights),
           ),
         ),
+        const SizedBox(height: 10),
+        Card(
+          child: ListTile(
+            leading: Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFFBE185D).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.shield_rounded,
+                color: Color(0xFFBE185D),
+              ),
+            ),
+            title: const Text(
+              "Women's Rights",
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: const Text(
+              'Domestic safety, POSH Act, arrest safeguards & official links',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.pushNamed(context, AppRoutes.womenRights),
+          ),
+        ),
         const SizedBox(height: 16),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
