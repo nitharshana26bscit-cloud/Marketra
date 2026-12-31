@@ -1,0 +1,49 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../features/helplines/presentation/helplines_screen.dart';
+import '../../features/home/presentation/home_screen.dart';
+import '../../features/rights/domain/legal_topic.dart';
+import '../../features/rights/presentation/topic_detail_screen.dart';
+import '../../features/rights/presentation/topic_list_screen.dart';
+
+/// Centralized named route definitions for Marketra.
+class AppRoutes {
+  AppRoutes._();
+
+  static const String home = '/';
+  static const String topicList = '/topics';
+  static const String topicDetail = '/topic-detail';
+  static const String helplines = '/helplines';
+
+  static Route<dynamic> onGenerateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case home:
+        return MaterialPageRoute<void>(
+          builder: (_) => const HomeScreen(),
+          settings: settings,
+        );
+      case topicList:
+        final category = settings.arguments as LegalCategory;
+        return MaterialPageRoute<void>(
+          builder: (_) => TopicListScreen(category: category),
+          settings: settings,
+        );
+      case topicDetail:
+        final topic = settings.arguments as LegalTopic;
+        return MaterialPageRoute<void>(
+          builder: (_) => TopicDetailScreen(topic: topic),
+          settings: settings,
+        );
+      case helplines:
+        return MaterialPageRoute<void>(
+          builder: (_) => const HelplinesScreen(),
+          settings: settings,
+        );
+      default:
+        return MaterialPageRoute<void>(
+          builder: (_) => const HomeScreen(),
+          settings: settings,
+        );
+    }
+  }
+}
