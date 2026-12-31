@@ -259,6 +259,32 @@ class DashboardScreen extends StatelessWidget {
             onTap: () => Navigator.pushNamed(context, AppRoutes.legalTips),
           ),
         ),
+        const SizedBox(height: 10),
+        Card(
+          child: ListTile(
+            leading: Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1E40AF).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.fact_check_outlined,
+                color: Color(0xFF1E40AF),
+              ),
+            ),
+            title: const Text(
+              'Complaint Guidance',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: const Text(
+              'Simple 5-step guide for preparing & submitting a complaint',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () =>
+                Navigator.pushNamed(context, AppRoutes.complaintGuidance),
+          ),
+        ),
         const SizedBox(height: 16),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

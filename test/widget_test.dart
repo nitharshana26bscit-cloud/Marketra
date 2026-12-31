@@ -301,6 +301,20 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
 
+      // Open Complaint Guidance section
+      await tester.scrollUntilVisible(
+        find.text('Complaint Guidance'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Complaint Guidance'));
+      await tester.pumpAndSettle();
+      expect(find.text('Gather Your Proof'), findsOneWidget);
+      expect(find.text('Write Down Clear Facts'), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
       await tester.scrollUntilVisible(
         find.text('Legal Awareness Categories'),
         200,

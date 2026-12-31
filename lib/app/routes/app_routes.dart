@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/registration_screen.dart';
 import '../../features/children_rights/presentation/children_rights_screen.dart';
+import '../../features/complaint_guidance/presentation/complaint_guidance_screen.dart';
 import '../../features/consumer/presentation/consumer_rights_screen.dart';
 import '../../features/cyber_safety/presentation/cyber_safety_screen.dart';
 import '../../features/helplines/presentation/helplines_screen.dart';
@@ -33,6 +34,7 @@ class AppRoutes {
   static const String cyberSafety = '/cyber-safety';
   static const String trafficRules = '/traffic-rules';
   static const String legalTips = '/legal-tips';
+  static const String complaintGuidance = '/complaint-guidance';
   static const String topicList = '/topics';
   static const String topicDetail = '/topic-detail';
   static const String helplines = '/helplines';
@@ -97,6 +99,11 @@ class AppRoutes {
       case legalTips:
         return MaterialPageRoute<void>(
           builder: (_) => const LegalTipsScreen(),
+          settings: settings,
+        );
+      case complaintGuidance:
+        return MaterialPageRoute<void>(
+          builder: (_) => const ComplaintGuidanceScreen(),
           settings: settings,
         );
       case topicList:
