@@ -14,7 +14,7 @@ class MarketraApp extends StatelessWidget {
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      initialRoute: AppRoutes.home,
+      initialRoute: AppRoutes.welcome,
       onGenerateRoute: AppRoutes.onGenerateRoute,
     );
   }

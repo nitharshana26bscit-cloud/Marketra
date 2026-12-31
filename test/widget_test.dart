@@ -1,14 +1,22 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marketra/app/app.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('Marketra renders home screen, search, and helplines', (
+  testWidgets('Marketra welcome screen, home screen, search, and helplines', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MarketraApp());
 
+    // Welcome screen assertions
     expect(find.text('Marketra'), findsOneWidget);
+    expect(find.text('legal awareness made simple'), findsOneWidget);
+    expect(find.byIcon(Icons.balance_rounded), findsOneWidget);
+
+    // Navigate from welcome screen to home screen
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+
     expect(find.text('Know Your Rights'), findsOneWidget);
     expect(find.text('Fundamental Rights'), findsOneWidget);
     expect(find.text('Police & Arrest Rights'), findsOneWidget);
