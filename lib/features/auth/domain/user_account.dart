@@ -15,4 +15,17 @@ class UserAccount {
   final String email;
   final String passwordHash;
   final DateTime createdAt;
+
+  UserAccount copyWith({
+    String? name,
+    String? email,
+  }) {
+    return UserAccount(
+      id: id,
+      name: name ?? this.name,
+      email: email ?? this.email,
+      passwordHash: passwordHash,
+      createdAt: createdAt,
+    );
+  }
 }

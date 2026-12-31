@@ -49,6 +49,67 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _guestDisplayName = 'Citizen User';
+  bool _darkMode = false;
+  bool _largeTextEnabled = false;
+  bool _legalAlertsEnabled = true;
+  String _preferredLanguage = 'English';
+
+  String get displayName => _currentUser?.name ?? _guestDisplayName;
+  bool get darkMode => _darkMode;
+  bool get largeTextEnabled => _largeTextEnabled;
+  bool get legalAlertsEnabled => _legalAlertsEnabled;
+  String get preferredLanguage => _preferredLanguage;
+
+  /// Updates the signed-in user's name and email, or the guest display name.
+  ///
+  /// Throws a [StateError] if changing to an email already used by another account.
+  void updateProfile({
+    required String name,
+    String? email,
+  }) {
+    final trimmedName = name.trim();
+    if (_currentUser == null) {
+      _guestDisplayName = trimmedName;
+      notifyListeners();
+      return;
+    }
+
+    final current = _currentUser!;
+    final nextEmail = (email ?? current.email).trim().toLowerCase();
+    if (nextEmail != current.email && _accountsByEmail.containsKey(nextEmail)) {
+      throw StateError('An account with this email already exists.');
+    }
+
+    final updated = current.copyWith(name: trimmedName, email: nextEmail);
+    if (nextEmail != current.email) {
+      _accountsByEmail.remove(current.email);
+    }
+    _accountsByEmail[nextEmail] = updated;
+    _currentUser = updated;
+    notifyListeners();
+  }
+
+  void setDarkMode(bool value) {
+    _darkMode = value;
+    notifyListeners();
+  }
+
+  void setLargeTextEnabled(bool value) {
+    _largeTextEnabled = value;
+    notifyListeners();
+  }
+
+  void setLegalAlertsEnabled(bool value) {
+    _legalAlertsEnabled = value;
+    notifyListeners();
+  }
+
+  void setPreferredLanguage(String language) {
+    _preferredLanguage = language;
+    notifyListeners();
+  }
+
   /// Verifies [email] and [password] against the stored salted hash.
   ///
   /// Throws a [StateError] with a helpful message if credentials do not match.

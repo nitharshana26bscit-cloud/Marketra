@@ -10,6 +10,7 @@ import '../../features/cyber_safety/presentation/cyber_safety_screen.dart';
 import '../../features/helplines/presentation/helplines_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/legal_tips/presentation/legal_tips_screen.dart';
+import '../../features/profile/presentation/profile_settings_screen.dart';
 import '../../features/rights/domain/legal_topic.dart';
 import '../../features/rights/presentation/basic_rights_screen.dart';
 import '../../features/rights/presentation/faqs_screen.dart';
@@ -39,6 +40,7 @@ class AppRoutes {
   static const String legalTips = '/legal-tips';
   static const String complaintGuidance = '/complaint-guidance';
   static const String faqs = '/faqs';
+  static const String profileSettings = '/profile-settings';
   static const String topicList = '/topics';
   static const String topicDetail = '/topic-detail';
   static const String helplines = '/helplines';
@@ -118,6 +120,11 @@ class AppRoutes {
       case faqs:
         return MaterialPageRoute<void>(
           builder: (_) => const FaqsScreen(),
+          settings: settings,
+        );
+      case profileSettings:
+        return MaterialPageRoute<void>(
+          builder: (_) => const ProfileSettingsScreen(),
           settings: settings,
         );
       case topicList:

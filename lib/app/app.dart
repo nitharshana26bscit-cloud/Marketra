@@ -24,15 +24,34 @@ class _MarketraAppState extends State<MarketraApp> {
 
   @override
   Widget build(BuildContext context) {
-    return AppStateScope(
-      appState: _appState,
-      child: MaterialApp(
-        title: AppConstants.appName,
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        initialRoute: AppRoutes.welcome,
-        onGenerateRoute: AppRoutes.onGenerateRoute,
-      ),
+    return ListenableBuilder(
+      listenable: _appState,
+      builder: (context, _) {
+        return AppStateScope(
+          appState: _appState,
+          child: MaterialApp(
+            title: AppConstants.appName,
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: _appState.darkMode ? ThemeMode.dark : ThemeMode.light,
+            builder: (context, child) {
+              if (!_appState.largeTextEnabled || child == null) {
+                return child ?? const SizedBox.shrink();
+              }
+              final mediaQuery = MediaQuery.of(context);
+              return MediaQuery(
+                data: mediaQuery.copyWith(
+                  textScaler: const TextScaler.linear(1.15),
+                ),
+                child: child,
+              );
+            },
+            initialRoute: AppRoutes.welcome,
+            onGenerateRoute: AppRoutes.onGenerateRoute,
+          ),
+        );
+      },
     );
   }
 }

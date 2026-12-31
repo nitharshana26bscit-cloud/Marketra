@@ -430,6 +430,27 @@ void main() {
       expect(find.text('NALSA Free Legal Aid'), findsOneWidget);
       expect(find.text('Source: NALSA (nalsa.gov.in)'), findsOneWidget);
       expect(find.text('Checked: 31 Dec 2026'), findsWidgets);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // Open Profile & Settings and update profile + preferences
+      await tester.tap(find.byTooltip('Profile & Settings'));
+      await tester.pumpAndSettle();
+      expect(find.text('Profile & Settings'), findsOneWidget);
+      expect(find.text('Citizen User'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Edit Profile'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField).first, 'Meera Nair');
+      await tester.tap(find.text('Save Changes'));
+      await tester.pumpAndSettle();
+      expect(find.text('Meera Nair'), findsOneWidget);
+
+      await tester.tap(find.text('Dark Mode'));
+      await tester.pumpAndSettle();
+      final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+      expect(app.themeMode, equals(ThemeMode.dark));
     },
   );
 }

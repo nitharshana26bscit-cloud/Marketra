@@ -58,6 +58,12 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.support_agent_rounded),
             onPressed: () => Navigator.pushNamed(context, AppRoutes.helplines),
           ),
+          IconButton(
+            tooltip: 'Profile & Settings',
+            icon: const Icon(Icons.person_outline_rounded),
+            onPressed: () =>
+                Navigator.pushNamed(context, AppRoutes.profileSettings),
+          ),
           if (user == null)
             IconButton(
               tooltip: 'Sign In',
