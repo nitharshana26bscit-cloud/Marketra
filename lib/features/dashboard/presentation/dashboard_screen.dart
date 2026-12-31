@@ -234,6 +234,31 @@ class DashboardScreen extends StatelessWidget {
             onTap: () => Navigator.pushNamed(context, AppRoutes.trafficRules),
           ),
         ),
+        const SizedBox(height: 10),
+        Card(
+          child: ListTile(
+            leading: Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFF0F766E).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.lightbulb_outline_rounded,
+                color: Color(0xFF0F766E),
+              ),
+            ),
+            title: const Text(
+              'Legal Tips',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: const Text(
+              'Short everyday awareness tips & supporting official links',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.pushNamed(context, AppRoutes.legalTips),
+          ),
+        ),
         const SizedBox(height: 16),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

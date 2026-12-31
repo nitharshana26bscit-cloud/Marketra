@@ -279,6 +279,28 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
 
+      // Open Legal Tips section
+      await tester.scrollUntilVisible(
+        find.text('Legal Tips'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Legal Tips'));
+      await tester.pumpAndSettle();
+      expect(find.text('Everyday Legal Tips'), findsOneWidget);
+      expect(find.text('Always Ask for a Bill or Invoice'), findsOneWidget);
+      expect(find.text('National Consumer Helpline'), findsOneWidget);
+
+      await tester.tap(find.text('National Consumer Helpline'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Copied official link: https://consumerhelpline.gov.in/'),
+        findsOneWidget,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
       await tester.scrollUntilVisible(
         find.text('Legal Awareness Categories'),
         200,
