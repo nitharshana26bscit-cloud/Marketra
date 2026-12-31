@@ -215,6 +215,28 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
 
+      // Open Cyber Safety section
+      await tester.scrollUntilVisible(
+        find.text('Cyber Safety'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Cyber Safety'));
+      await tester.pumpAndSettle();
+      expect(find.text('Cyber Crime Helpline: 1930 (24×7)'), findsOneWidget);
+      expect(find.text('UPI & Online Payment Safety'), findsOneWidget);
+      expect(find.text('National Cyber Crime Portal'), findsOneWidget);
+
+      await tester.tap(find.text('National Cyber Crime Portal'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Copied official link: https://cybercrime.gov.in/'),
+        findsOneWidget,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
       await tester.scrollUntilVisible(
         find.text('Legal Awareness Categories'),
         200,

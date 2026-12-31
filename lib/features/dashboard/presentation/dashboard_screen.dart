@@ -184,6 +184,31 @@ class DashboardScreen extends StatelessWidget {
             onTap: () => Navigator.pushNamed(context, AppRoutes.childrenRights),
           ),
         ),
+        const SizedBox(height: 10),
+        Card(
+          child: ListTile(
+            leading: Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFF6D28D9).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.security_rounded,
+                color: Color(0xFF6D28D9),
+              ),
+            ),
+            title: const Text(
+              'Cyber Safety',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: const Text(
+              'Online safety tips, UPI scams & 1930 cybercrime reporting',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.pushNamed(context, AppRoutes.cyberSafety),
+          ),
+        ),
         const SizedBox(height: 16),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

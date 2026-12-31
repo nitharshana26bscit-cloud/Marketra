@@ -4,6 +4,7 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/registration_screen.dart';
 import '../../features/children_rights/presentation/children_rights_screen.dart';
 import '../../features/consumer/presentation/consumer_rights_screen.dart';
+import '../../features/cyber_safety/presentation/cyber_safety_screen.dart';
 import '../../features/helplines/presentation/helplines_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/rights/domain/legal_topic.dart';
@@ -27,6 +28,7 @@ class AppRoutes {
   static const String consumerRights = '/consumer-rights';
   static const String womenRights = '/women-rights';
   static const String childrenRights = '/children-rights';
+  static const String cyberSafety = '/cyber-safety';
   static const String topicList = '/topics';
   static const String topicDetail = '/topic-detail';
   static const String helplines = '/helplines';
@@ -76,6 +78,11 @@ class AppRoutes {
       case childrenRights:
         return MaterialPageRoute<void>(
           builder: (_) => const ChildrenRightsScreen(),
+          settings: settings,
+        );
+      case cyberSafety:
+        return MaterialPageRoute<void>(
+          builder: (_) => const CyberSafetyScreen(),
           settings: settings,
         );
       case topicList:
