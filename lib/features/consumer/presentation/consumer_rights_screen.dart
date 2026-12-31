@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/routes/app_routes.dart';
 import '../data/consumer_rights_data.dart';
 import '../domain/consumer_guide.dart';
 
@@ -21,31 +22,60 @@ class ConsumerRightsScreen extends StatelessWidget {
         separatorBuilder: (_, _) => const SizedBox(height: 12),
         itemBuilder: (context, index) {
           if (index == 0) {
-            return Card(
-              color: theme.colorScheme.primary.withValues(alpha: 0.08),
-              child: ListTile(
-                leading: Icon(
-                  Icons.support_agent_rounded,
-                  color: theme.colorScheme.primary,
+            return Column(
+              children: [
+                Card(
+                  color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.support_agent_rounded,
+                      color: theme.colorScheme.primary,
+                    ),
+                    title: const Text(
+                      'National Consumer Helpline: 1915',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Simple guidance on protection, refunds, returns & complaints.',
+                    ),
+                    trailing: IconButton(
+                      tooltip: 'Copy 1915',
+                      icon: const Icon(Icons.copy_rounded),
+                      onPressed: () {
+                        Clipboard.setData(const ClipboardData(text: '1915'));
+                        ScaffoldMessenger.of(context)
+                          ..clearSnackBars()
+                          ..showSnackBar(
+                            const SnackBar(
+                              content: Text('Copied 1915 to clipboard'),
+                            ),
+                          );
+                      },
+                    ),
+                  ),
                 ),
-                title: const Text(
-                  'National Consumer Helpline: 1915',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                const SizedBox(height: 10),
+                Card(
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.fact_check_rounded,
+                      color: theme.colorScheme.secondary,
+                    ),
+                    title: const Text(
+                      'Step-by-Step: File a Consumer Complaint',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Official portals, commission slabs & when steps vary',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      AppRoutes.consumerComplaintGuide,
+                    ),
+                  ),
                 ),
-                subtitle: const Text(
-                  'Simple guidance on protection, refunds, returns & complaints.',
-                ),
-                trailing: IconButton(
-                  tooltip: 'Copy 1915',
-                  icon: const Icon(Icons.copy_rounded),
-                  onPressed: () {
-                    Clipboard.setData(const ClipboardData(text: '1915'));
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Copied 1915 to clipboard')),
-                    );
-                  },
-                ),
-              ),
+              ],
             );
           }
 

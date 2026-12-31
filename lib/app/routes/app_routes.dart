@@ -4,6 +4,7 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/registration_screen.dart';
 import '../../features/children_rights/presentation/children_rights_screen.dart';
 import '../../features/complaint_guidance/presentation/complaint_guidance_screen.dart';
+import '../../features/consumer/presentation/consumer_complaint_guide_screen.dart';
 import '../../features/consumer/presentation/consumer_rights_screen.dart';
 import '../../features/cyber_safety/presentation/cyber_safety_screen.dart';
 import '../../features/helplines/presentation/helplines_screen.dart';
@@ -29,6 +30,7 @@ class AppRoutes {
   static const String search = '/search';
   static const String basicRights = '/basic-rights';
   static const String consumerRights = '/consumer-rights';
+  static const String consumerComplaintGuide = '/consumer-complaint-guide';
   static const String womenRights = '/women-rights';
   static const String childrenRights = '/children-rights';
   static const String cyberSafety = '/cyber-safety';
@@ -74,6 +76,11 @@ class AppRoutes {
       case consumerRights:
         return MaterialPageRoute<void>(
           builder: (_) => const ConsumerRightsScreen(),
+          settings: settings,
+        );
+      case consumerComplaintGuide:
+        return MaterialPageRoute<void>(
+          builder: (_) => const ConsumerComplaintGuideScreen(),
           settings: settings,
         );
       case womenRights:

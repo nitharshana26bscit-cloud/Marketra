@@ -170,6 +170,7 @@ void main() {
       await tester.tap(find.text('Consumer Rights'));
       await tester.pumpAndSettle();
       expect(find.text('Customer Protection'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Refunds'), 200);
       expect(find.text('Refunds'), findsOneWidget);
 
       await tester.scrollUntilVisible(find.text('E-Daakhil Portal'), 200);
@@ -311,6 +312,22 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Gather Your Proof'), findsOneWidget);
       expect(find.text('Write Down Clear Facts'), findsOneWidget);
+
+      // Open India Consumer Complaint Guide
+      await tester.tap(find.text('India Consumer Complaint Guide'));
+      await tester.pumpAndSettle();
+      expect(find.text('Filing a Consumer Complaint'), findsOneWidget);
+      expect(
+        find.text('Send Written Notice to Seller / Platform'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('When this may vary:'),
+        findsWidgets,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
 
       await tester.pageBack();
       await tester.pumpAndSettle();

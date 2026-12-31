@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/routes/app_routes.dart';
 import '../data/complaint_guidance_data.dart';
 import '../domain/complaint_step.dart';
 
@@ -21,11 +22,38 @@ class ComplaintGuidanceScreen extends StatelessWidget {
         separatorBuilder: (_, _) => const SizedBox(height: 12),
         itemBuilder: (context, index) {
           if (index == 0) {
-            return Text(
-              'Follow these 5 simple steps to prepare and submit a clear complaint.',
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: Colors.grey.shade700,
-              ),
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Follow these 5 simple steps to prepare and submit a clear complaint.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.grey.shade700,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Card(
+                  color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.shopping_bag_rounded,
+                      color: theme.colorScheme.primary,
+                    ),
+                    title: const Text(
+                      'India Consumer Complaint Guide',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Official 1915 / E-Daakhil steps & when processes vary',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      AppRoutes.consumerComplaintGuide,
+                    ),
+                  ),
+                ),
+              ],
             );
           }
 
