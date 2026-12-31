@@ -28,18 +28,23 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appState = AppStateScope.of(context);
+    final user = appState.currentUser;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            const Text(
               AppConstants.appName,
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
             Text(
-              'Legal awareness made simple',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
+              user != null
+                  ? 'Welcome, ${user.name}'
+                  : 'Legal awareness made simple',
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
             ),
           ],
         ),
@@ -54,6 +59,12 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.support_agent_rounded),
             onPressed: () => Navigator.pushNamed(context, AppRoutes.helplines),
           ),
+          if (user == null)
+            IconButton(
+              tooltip: 'Create Account',
+              icon: const Icon(Icons.person_add_alt_1_rounded),
+              onPressed: () => Navigator.pushNamed(context, AppRoutes.register),
+            ),
         ],
       ),
       body: switch (_selectedIndex) {

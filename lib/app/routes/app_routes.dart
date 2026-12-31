@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/auth/presentation/registration_screen.dart';
 import '../../features/helplines/presentation/helplines_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/rights/domain/legal_topic.dart';
@@ -13,6 +14,7 @@ class AppRoutes {
   AppRoutes._();
 
   static const String welcome = '/';
+  static const String register = '/register';
   static const String home = '/home';
   static const String search = '/search';
   static const String topicList = '/topics';
@@ -24,6 +26,11 @@ class AppRoutes {
       case welcome:
         return MaterialPageRoute<void>(
           builder: (_) => const WelcomeScreen(),
+          settings: settings,
+        );
+      case register:
+        return MaterialPageRoute<void>(
+          builder: (_) => const RegistrationScreen(),
           settings: settings,
         );
       case home:

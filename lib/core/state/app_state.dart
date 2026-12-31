@@ -1,11 +1,50 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/auth/domain/user_account.dart';
 import '../../features/disputes/domain/dispute_record.dart';
 import '../../features/rights/data/legal_topics_data.dart';
 import '../../features/rights/domain/legal_topic.dart';
+import '../security/password_hasher.dart';
 
-/// In-memory application state for saved legal topics and marketplace disputes.
+/// In-memory application state for accounts, saved topics, and disputes.
 class AppState extends ChangeNotifier {
+  final Map<String, UserAccount> _accountsByEmail = {};
+  UserAccount? _currentUser;
+
+  UserAccount? get currentUser => _currentUser;
+
+  /// Registers a new account, hashing [password] with a random salt.
+  ///
+  /// Throws a [StateError] if [email] is already registered.
+  UserAccount registerAccount({
+    required String name,
+    required String email,
+    required String password,
+  }) {
+    final normalizedEmail = email.trim().toLowerCase();
+    if (_accountsByEmail.containsKey(normalizedEmail)) {
+      throw StateError('An account with this email already exists.');
+    }
+
+    final now = DateTime.now();
+    final account = UserAccount(
+      id: 'u_${now.microsecondsSinceEpoch}',
+      name: name.trim(),
+      email: normalizedEmail,
+      passwordHash: PasswordHasher.hashPassword(password),
+      createdAt: now,
+    );
+
+    _accountsByEmail[normalizedEmail] = account;
+    _currentUser = account;
+    notifyListeners();
+    return account;
+  }
+
+  void signOut() {
+    _currentUser = null;
+    notifyListeners();
+  }
   final Set<String> _savedTopicIds = {'zero_fir'};
 
   final List<DisputeRecord> _disputes = [

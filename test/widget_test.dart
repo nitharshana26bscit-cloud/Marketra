@@ -1,8 +1,57 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marketra/app/app.dart';
+import 'package:marketra/core/security/password_hasher.dart';
+import 'package:marketra/core/state/app_state.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  group('PasswordHasher', () {
+    test('hashes password with random salt and never stores plain text', () {
+      const secret = 'Marketra2026';
+      final hash1 = PasswordHasher.hashPassword(secret);
+      final hash2 = PasswordHasher.hashPassword(secret);
+
+      expect(hash1.startsWith('pbkdf2_sha256\$10000\$'), isTrue);
+      expect(hash1.contains(secret), isFalse);
+      expect(hash1, isNot(equals(hash2)));
+      expect(PasswordHasher.verifyPassword(secret, hash1), isTrue);
+      expect(PasswordHasher.verifyPassword('WrongPass1', hash1), isFalse);
+    });
+  });
+
+  testWidgets(
+    'Registration screen creates account with hashed password and enters Home',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(const MarketraApp());
+
+      await tester.tap(find.text('Create Account'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Join Marketra'), findsOneWidget);
+
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), 'Aarav Sharma');
+      await tester.enterText(fields.at(1), 'Aarav@Example.com');
+      await tester.enterText(fields.at(2), 'SecurePass1');
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Create Account'));
+      await tester.pumpAndSettle();
+
+      // Navigated to HomeScreen with personalized greeting
+      expect(find.text('Welcome, Aarav Sharma'), findsOneWidget);
+
+      // Verify stored account uses salted hash, never plain text
+      final context = tester.element(find.text('Quick Navigation'));
+      final user = AppStateScope.of(context).currentUser!;
+      expect(user.email, equals('aarav@example.com'));
+      expect(user.passwordHash.contains('SecurePass1'), isFalse);
+      expect(
+        PasswordHasher.verifyPassword('SecurePass1', user.passwordHash),
+        isTrue,
+      );
+    },
+  );
+
   testWidgets(
     'Marketra welcome, home navigation, search, saved items, and disputes',
     (WidgetTester tester) async {
