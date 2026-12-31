@@ -461,6 +461,31 @@ void main() {
         find.text('Organizing Marketplace Dispute Records'),
         findsOneWidget,
       );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // Open Privacy Policy
+      await tester.scrollUntilVisible(find.text('Privacy Policy'), 200);
+      await tester.tap(find.text('Privacy Policy'));
+      await tester.pumpAndSettle();
+      expect(find.text('1. Account & Password Security'), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // Open Legal Disclaimer
+      await tester.scrollUntilVisible(find.text('Legal Disclaimer'), 200);
+      await tester.tap(find.text('Legal Disclaimer'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'This app offers general legal information and is not a substitute '
+          'for advice from a qualified legal professional.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('General Legal Information Only'), findsOneWidget);
     },
   );
 

@@ -171,12 +171,34 @@ class ProfileSettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Card(
-            child: ListTile(
-              leading: const Icon(Icons.info_outline_rounded),
-              title: Text(s.aboutUs),
-              subtitle: Text(s.aboutUsSub),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => Navigator.pushNamed(context, AppRoutes.aboutUs),
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.info_outline_rounded),
+                  title: Text(s.aboutUs),
+                  subtitle: Text(s.aboutUsSub),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.pushNamed(context, AppRoutes.aboutUs),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.privacy_tip_outlined),
+                  title: Text(s.privacyPolicy),
+                  subtitle: Text(s.privacyPolicySub),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () =>
+                      Navigator.pushNamed(context, AppRoutes.privacyPolicy),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.gavel_rounded),
+                  title: Text(s.legalDisclaimerTitle),
+                  subtitle: Text(s.legalDisclaimerSub),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () =>
+                      Navigator.pushNamed(context, AppRoutes.legalDisclaimer),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 12),

@@ -154,4 +154,15 @@ class AppStrings {
         'Marketra mission, legal awareness & dispute tracking',
         'மார்க்கெட்ரா நோக்கம், சட்ட விழிப்புணர்வு & புகார் பதிவுகள்',
       );
+  String get privacyPolicy => t('Privacy Policy', 'தனியுரிமைக் கொள்கை');
+  String get privacyPolicySub => t(
+        'How Marketra handles your account & dispute data',
+        'உங்கள் கணக்கு மற்றும் புகார் தகவல்கள் எவ்வாறு பாதுகாக்கப்படுகின்றன',
+      );
+  String get legalDisclaimerTitle =>
+      t('Legal Disclaimer', 'சட்ட மறுப்பு / அறிவிப்பு');
+  String get legalDisclaimerSub => t(
+        'General legal information • Not formal legal advice',
+        'பொது சட்டத் தகவல் மட்டுமே • முறையான சட்ட ஆலோசனை அல்ல',
+      );
 }

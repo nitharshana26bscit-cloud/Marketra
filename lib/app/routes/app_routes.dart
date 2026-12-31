@@ -10,6 +10,8 @@ import '../../features/consumer/presentation/consumer_rights_screen.dart';
 import '../../features/cyber_safety/presentation/cyber_safety_screen.dart';
 import '../../features/helplines/presentation/helplines_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/legal_info/presentation/legal_disclaimer_screen.dart';
+import '../../features/legal_info/presentation/privacy_policy_screen.dart';
 import '../../features/legal_tips/presentation/legal_tips_screen.dart';
 import '../../features/profile/presentation/profile_settings_screen.dart';
 import '../../features/rights/domain/legal_topic.dart';
@@ -43,6 +45,8 @@ class AppRoutes {
   static const String faqs = '/faqs';
   static const String profileSettings = '/profile-settings';
   static const String aboutUs = '/about';
+  static const String privacyPolicy = '/privacy-policy';
+  static const String legalDisclaimer = '/legal-disclaimer';
   static const String topicList = '/topics';
   static const String topicDetail = '/topic-detail';
   static const String helplines = '/helplines';
@@ -132,6 +136,16 @@ class AppRoutes {
       case aboutUs:
         return MaterialPageRoute<void>(
           builder: (_) => const AboutUsScreen(),
+          settings: settings,
+        );
+      case privacyPolicy:
+        return MaterialPageRoute<void>(
+          builder: (_) => const PrivacyPolicyScreen(),
+          settings: settings,
+        );
+      case legalDisclaimer:
+        return MaterialPageRoute<void>(
+          builder: (_) => const LegalDisclaimerScreen(),
           settings: settings,
         );
       case topicList:
