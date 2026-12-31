@@ -90,11 +90,13 @@ class BasicRightCard extends StatelessWidget {
                   tooltip: 'Copy ${source.url}',
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: source.url));
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('Copied official link: ${source.url}'),
-                      ),
-                    );
+                    ScaffoldMessenger.of(context)
+                      ..clearSnackBars()
+                      ..showSnackBar(
+                        SnackBar(
+                          content: Text('Copied official link: ${source.url}'),
+                        ),
+                      );
                   },
                 );
               }).toList(),

@@ -146,6 +146,31 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
 
+      // Open Consumer Rights section
+      await tester.scrollUntilVisible(
+        find.text('Consumer Rights'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Consumer Rights'));
+      await tester.pumpAndSettle();
+      expect(find.text('Customer Protection'), findsOneWidget);
+      expect(find.text('Refunds'), findsOneWidget);
+
+      await tester.scrollUntilVisible(find.text('E-Daakhil Portal'), 200);
+      await tester.drag(find.byType(ListView), const Offset(0, -150));
+      await tester.pumpAndSettle();
+      expect(find.text('Filing Complaints'), findsOneWidget);
+      await tester.tap(find.text('E-Daakhil Portal'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Copied official link: https://edaakhil.nic.in/'),
+        findsOneWidget,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
       await tester.scrollUntilVisible(
         find.text('Legal Awareness Categories'),
         200,

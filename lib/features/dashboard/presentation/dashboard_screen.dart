@@ -109,7 +109,32 @@ class DashboardScreen extends StatelessWidget {
                 child: BasicRightCard(right: right),
               ),
             ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
+        Card(
+          child: ListTile(
+            leading: Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFF047857).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.shopping_bag_rounded,
+                color: Color(0xFF047857),
+              ),
+            ),
+            title: const Text(
+              'Consumer Rights',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: const Text(
+              'Customer protection, refunds, returns & complaints',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.pushNamed(context, AppRoutes.consumerRights),
+          ),
+        ),
+        const SizedBox(height: 16),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
