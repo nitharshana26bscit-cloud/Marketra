@@ -98,7 +98,9 @@ void main() {
       await tester.tap(find.text('Get Started'));
       await tester.pumpAndSettle();
 
-      // Quick Navigation cards on Home
+      // Quick Navigation & Dashboard sections on Home
+      expect(find.text('Marketplace Disputes Summary'), findsOneWidget);
+      expect(find.text('Total Logged: 2 • Disputed Value: ₹3999'), findsOneWidget);
       expect(find.text('Quick Navigation'), findsOneWidget);
       expect(find.text('Legal Topics'), findsOneWidget);
       expect(find.text('Search'), findsOneWidget);
@@ -106,6 +108,8 @@ void main() {
       expect(find.text('Dispute Records'), findsOneWidget);
 
       // Navigate to Search screen
+      await tester.drag(find.byType(ListView).first, const Offset(0, -150));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Search'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'RTI Application');
@@ -113,9 +117,15 @@ void main() {
       expect(find.text('Search Results (1)'), findsOneWidget);
       expect(find.text('How to File an RTI Application'), findsOneWidget);
 
-      // Return to Home
+      // Return to Home and scroll to Legal Awareness Categories
       await tester.pageBack();
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Legal Awareness Categories'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Legal Awareness Categories'), findsOneWidget);
 
       // Navigate to Saved tab
       await tester.tap(find.text('Saved'));
