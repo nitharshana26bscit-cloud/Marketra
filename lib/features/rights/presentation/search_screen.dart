@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
@@ -211,11 +212,39 @@ class _SearchScreenState extends State<SearchScreen> {
                       children: [
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-                          child: Text(
-                            faq.answer,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              height: 1.4,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                faq.answer,
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  height: 1.4,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              ActionChip(
+                                avatar: Icon(
+                                  Icons.link_rounded,
+                                  size: 16,
+                                  color: theme.colorScheme.primary,
+                                ),
+                                label: Text(faq.reference.label),
+                                onPressed: () {
+                                  Clipboard.setData(
+                                    ClipboardData(text: faq.reference.url),
+                                  );
+                                  ScaffoldMessenger.of(context)
+                                    ..clearSnackBars()
+                                    ..showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          'Copied official link: ${faq.reference.url}',
+                                        ),
+                                      ),
+                                    );
+                                },
+                              ),
+                            ],
                           ),
                         ),
                       ],

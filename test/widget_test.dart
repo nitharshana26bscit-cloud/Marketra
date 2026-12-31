@@ -332,6 +332,36 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
 
+      // Open FAQs section
+      await tester.scrollUntilVisible(
+        find.text('FAQs'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('FAQs'));
+      await tester.pumpAndSettle();
+      expect(find.text('Frequently Asked Questions'), findsOneWidget);
+
+      // Filter by Consumer Rights category and expand FAQ
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Consumer Rights'));
+      await tester.pumpAndSettle();
+      const consumerQuestion =
+          'What if an online seller refuses a refund for a defective product?';
+      expect(find.text(consumerQuestion), findsOneWidget);
+      await tester.tap(find.text(consumerQuestion));
+      await tester.pumpAndSettle();
+      expect(find.text('National Consumer Helpline'), findsOneWidget);
+
+      await tester.tap(find.text('National Consumer Helpline'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Copied official link: https://consumerhelpline.gov.in/'),
+        findsOneWidget,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
       await tester.scrollUntilVisible(
         find.text('Legal Awareness Categories'),
         200,
