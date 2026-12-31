@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Directory of verified official Indian emergency and legal aid helplines,
 /// displaying each helpline's official source and last-checked date.
@@ -13,7 +14,7 @@ class HelplinesScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Legal Aid & Helplines')),
+      appBar: AppBar(title: Text(AppStrings.of(context).legalHelplines)),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: kIndiaLegalHelplines.length + 1,

@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/app_strings.dart';
+import '../../../core/l10n/tamil_content.dart';
 import '../../../core/state/app_state.dart';
 
 /// Displays bookmarked legal topics, legal tips, and official references
@@ -13,6 +15,7 @@ class SavedItemsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final appState = AppStateScope.of(context);
+    final s = AppStrings.of(context);
     final savedTopics = appState.savedTopics;
     final savedTips = appState.savedTips;
     final savedReferences = appState.savedReferences;
@@ -32,7 +35,7 @@ class SavedItemsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                'No Saved Items Yet',
+                s.noSavedItemsYet,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -56,7 +59,7 @@ class SavedItemsScreen extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         Text(
-          'Saved Items ($totalCount)',
+          '${s.savedItems} ($totalCount)',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w800,
           ),
@@ -71,7 +74,7 @@ class SavedItemsScreen extends StatelessWidget {
         if (savedTopics.isNotEmpty) ...[
           const SizedBox(height: 18),
           _SectionTitle(
-            title: 'Legal Topics (${savedTopics.length})',
+            title: '${s.legalTopics} (${savedTopics.length})',
             icon: Icons.menu_book_rounded,
           ),
           const SizedBox(height: 8),
@@ -85,7 +88,7 @@ class SavedItemsScreen extends StatelessWidget {
                     vertical: 8,
                   ),
                   title: Text(
-                    topic.title,
+                    TamilContent.topicTitle(topic, s.isTamil),
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   subtitle: Padding(
@@ -115,7 +118,7 @@ class SavedItemsScreen extends StatelessWidget {
         if (savedTips.isNotEmpty) ...[
           const SizedBox(height: 18),
           _SectionTitle(
-            title: 'Legal Tips (${savedTips.length})',
+            title: '${s.legalTips} (${savedTips.length})',
             icon: Icons.lightbulb_outline_rounded,
           ),
           const SizedBox(height: 8),
@@ -129,7 +132,7 @@ class SavedItemsScreen extends StatelessWidget {
                     vertical: 8,
                   ),
                   title: Text(
-                    tip.title,
+                    TamilContent.tipTitle(tip.id, tip.title, s.isTamil),
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   subtitle: Padding(

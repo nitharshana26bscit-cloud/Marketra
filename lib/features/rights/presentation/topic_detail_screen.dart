@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/app_strings.dart';
+import '../../../core/l10n/tamil_content.dart';
 import '../../../core/state/app_state.dart';
 import '../../../shared/widgets/official_source_chip.dart';
 import '../domain/legal_topic.dart';
@@ -15,11 +17,12 @@ class TopicDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final appState = AppStateScope.of(context);
+    final s = AppStrings.of(context);
     final isSaved = appState.isTopicSaved(topic.id);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(topic.title),
+        title: Text(TamilContent.topicTitle(topic, s.isTamil)),
         actions: [
           IconButton(
             tooltip: isSaved ? 'Remove bookmark' : 'Save topic',
@@ -69,7 +72,7 @@ class TopicDetailScreen extends StatelessWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        'Jurisdiction: ${topic.jurisdiction}',
+                        '${s.jurisdiction}: ${topic.jurisdiction}',
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: Colors.grey.shade800,
                           fontWeight: FontWeight.w600,
@@ -83,18 +86,18 @@ class TopicDetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            topic.summary,
+            TamilContent.topicSummary(topic, s.isTamil),
             style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
           ),
           const SizedBox(height: 20),
           _BulletSection(
-            title: 'Your Key Rights',
+            title: s.yourKeyRights,
             icon: Icons.verified_user_rounded,
             items: topic.keyRights,
           ),
           const SizedBox(height: 16),
           _BulletSection(
-            title: 'What You Can Do',
+            title: s.whatYouCanDo,
             icon: Icons.checklist_rounded,
             items: topic.actionSteps,
           ),
@@ -114,7 +117,7 @@ class TopicDetailScreen extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        'Official Source',
+                        s.officialSource,
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),

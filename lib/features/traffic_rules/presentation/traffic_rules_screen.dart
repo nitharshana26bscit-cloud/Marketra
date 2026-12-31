@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/app_strings.dart';
 import '../../../shared/widgets/official_source_chip.dart';
 import '../data/traffic_rules_data.dart';
 import '../domain/traffic_rule_guide.dart';
@@ -15,7 +16,7 @@ class TrafficRulesScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Traffic Rules & Road Safety')),
+      appBar: AppBar(title: Text(AppStrings.of(context).trafficRulesTitle)),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: kTrafficRulesGuides.length + 1,

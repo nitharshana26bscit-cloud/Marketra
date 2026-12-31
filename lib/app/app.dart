@@ -32,6 +32,9 @@ class _MarketraAppState extends State<MarketraApp> {
           child: MaterialApp(
             title: AppConstants.appName,
             debugShowCheckedModeBanner: false,
+            locale: _appState.isTamil ? const Locale('ta') : const Locale('en'),
+            supportedLocales: const [Locale('en'), Locale('ta')],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             themeMode: _appState.darkMode ? ThemeMode.dark : ThemeMode.light,

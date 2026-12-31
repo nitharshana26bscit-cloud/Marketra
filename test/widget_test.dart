@@ -426,7 +426,7 @@ void main() {
       // Open Legal Helplines and verify official source & last checked date
       await tester.tap(find.byTooltip('Legal Helplines'));
       await tester.pumpAndSettle();
-      expect(find.text('Legal Aid & Helplines'), findsOneWidget);
+      expect(find.text('Legal Helplines'), findsOneWidget);
       expect(find.text('NALSA Free Legal Aid'), findsOneWidget);
       expect(find.text('Source: NALSA (nalsa.gov.in)'), findsOneWidget);
       expect(find.text('Checked: 31 Dec 2026'), findsWidgets);
@@ -451,6 +451,55 @@ void main() {
       await tester.pumpAndSettle();
       final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
       expect(app.themeMode, equals(ThemeMode.dark));
+    },
+  );
+
+  testWidgets(
+    'Tamil and English language selection translates app labels and content',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(const MarketraApp());
+
+      // Switch to Tamil on WelcomeScreen
+      await tester.tap(find.text('தமிழ்'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('மார்க்கெட்ரா'), findsOneWidget);
+      expect(
+        find.text('சட்ட விழிப்புணர்வு எளிமையாக்கப்பட்டது'),
+        findsOneWidget,
+      );
+      expect(find.text('தொடங்கவும்'), findsOneWidget);
+
+      final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+      expect(app.locale, equals(const Locale('ta')));
+
+      // Enter HomeScreen in Tamil
+      await tester.tap(find.text('தொடங்கவும்'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('விரைவு வழிசெலுத்தல்'), findsOneWidget);
+      expect(find.text('முகப்பு'), findsOneWidget);
+      expect(find.text('தலைப்புகள்'), findsOneWidget);
+      expect(find.text('சேமித்தவை'), findsWidgets);
+      expect(find.text('புகார்கள்'), findsOneWidget);
+
+      // Switch back to English via Profile & Settings
+      await tester.tap(find.byTooltip('சுயவிவரம் & அமைப்புகள்'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('விருப்ப மொழி'),
+        200,
+      );
+      await tester.tap(find.text('விருப்ப மொழி'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('English'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Preferred Language'), findsOneWidget);
+      expect(
+        tester.widget<MaterialApp>(find.byType(MaterialApp)).locale,
+        equals(const Locale('en')),
+      );
     },
   );
 }

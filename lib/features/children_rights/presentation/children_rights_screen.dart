@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/app_strings.dart';
 import '../../../shared/widgets/official_source_chip.dart';
 import '../data/children_rights_data.dart';
 import '../domain/child_right_guide.dart';
@@ -15,7 +16,7 @@ class ChildrenRightsScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Children's Rights")),
+      appBar: AppBar(title: Text(AppStrings.of(context).childrensRights)),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: kChildrenRightsGuides.length + 1,

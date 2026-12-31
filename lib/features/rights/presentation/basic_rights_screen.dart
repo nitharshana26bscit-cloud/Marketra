@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/app_strings.dart';
+import '../../../core/l10n/tamil_content.dart';
 import '../../../shared/widgets/official_source_chip.dart';
 import '../data/basic_rights_data.dart';
 import '../domain/basic_right.dart';
@@ -12,9 +14,10 @@ class BasicRightsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final s = AppStrings.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Basic Rights in India')),
+      appBar: AppBar(title: Text(s.basicRightsInIndia)),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: kBasicRights.length + 1,
@@ -49,6 +52,7 @@ class BasicRightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final s = AppStrings.of(context);
 
     return Card(
       child: Padding(
@@ -57,7 +61,7 @@ class BasicRightCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              right.title,
+              TamilContent.basicRightTitle(right.id, right.title, s.isTamil),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),

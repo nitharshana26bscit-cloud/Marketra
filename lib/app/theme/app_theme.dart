@@ -21,6 +21,13 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: _surfaceLight,
+      textTheme: ThemeData.light().textTheme.apply(
+            fontFamilyFallback: const [
+              'Noto Sans Tamil',
+              'Lohit Tamil',
+              'sans-serif',
+            ],
+          ),
       appBarTheme: AppBarTheme(
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
@@ -60,6 +67,13 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      textTheme: ThemeData.dark().textTheme.apply(
+            fontFamilyFallback: const [
+              'Noto Sans Tamil',
+              'Lohit Tamil',
+              'sans-serif',
+            ],
+          ),
       cardTheme: CardThemeData(
         elevation: 0,
         shape: RoundedRectangleBorder(

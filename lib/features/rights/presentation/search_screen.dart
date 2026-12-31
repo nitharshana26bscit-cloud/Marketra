@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/state/app_state.dart';
 import '../../disputes/domain/dispute_record.dart';
 import '../data/faqs_data.dart';
@@ -101,7 +102,7 @@ class _SearchScreenState extends State<SearchScreen> {
         topicResults.length + faqResults.length + disputeResults.length;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Search')),
+      appBar: AppBar(title: Text(AppStrings.of(context).search)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

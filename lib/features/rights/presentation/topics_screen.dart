@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../shared/widgets/category_card.dart';
 import '../data/legal_topics_data.dart';
 
@@ -11,19 +12,22 @@ class TopicsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final s = AppStrings.of(context);
 
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
         Text(
-          'Legal Topics',
+          s.legalTopics,
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: 4),
         Text(
-          'Explore Indian laws, citizen rights, and step-by-step remedies.',
+          s.isTamil
+              ? 'இந்தியச் சட்டங்கள், குடிமக்கள் உரிமைகள் மற்றும் தீர்வுகளை அறியுங்கள்.'
+              : 'Explore Indian laws, citizen rights, and step-by-step remedies.',
           style: theme.textTheme.bodyMedium?.copyWith(
             color: Colors.grey.shade600,
           ),

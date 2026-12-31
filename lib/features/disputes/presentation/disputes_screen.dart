@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/state/app_state.dart';
 import '../domain/dispute_record.dart';
 
@@ -11,6 +12,7 @@ class DisputesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final appState = AppStateScope.of(context);
+    final s = AppStrings.of(context);
     final disputes = appState.disputes;
 
     return ListView(
@@ -23,14 +25,16 @@ class DisputesScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Marketplace Disputes',
+                    s.marketplaceDisputes,
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Keep records for 1915 Consumer Helpline or E-Daakhil.',
+                    s.isTamil
+                        ? '1915 நுகர்வோர் உதவி அல்லது E-Daakhil-க்கு பதிவுகளை வைத்திருங்கள்.'
+                        : 'Keep records for 1915 Consumer Helpline or E-Daakhil.',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: Colors.grey.shade600,
                     ),
@@ -41,7 +45,7 @@ class DisputesScreen extends StatelessWidget {
             FilledButton.icon(
               onPressed: () => _showAddDisputeSheet(context),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Add'),
+              label: Text(s.add),
             ),
           ],
         ),
@@ -252,7 +256,7 @@ class _DisputeCard extends StatelessWidget {
               children: [
                 TextButton(
                   onPressed: onCycleStatus,
-                  child: const Text('Update Status'),
+                  child: Text(AppStrings.of(context).updateStatus),
                 ),
                 IconButton(
                   tooltip: 'Delete record',

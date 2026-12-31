@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
-import '../../../core/constants/app_constants.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/state/app_state.dart';
 
 /// Profile and Settings screen allowing users to manage basic profile details
@@ -11,15 +11,18 @@ class ProfileSettingsScreen extends StatelessWidget {
 
   static const List<String> _languages = [
     'English',
-    'Hindi',
     'Tamil',
-    'Telugu',
   ];
+
+  static String _languageDisplay(String key) {
+    return key == 'Tamil' ? 'தமிழ் (Tamil)' : 'English';
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final appState = AppStateScope.of(context);
+    final s = AppStrings.of(context);
     final user = appState.currentUser;
     final displayName = appState.displayName;
     final initials = displayName.trim().isNotEmpty
@@ -27,7 +30,7 @@ class ProfileSettingsScreen extends StatelessWidget {
         : 'M';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile & Settings')),
+      appBar: AppBar(title: Text(s.profileAndSettings)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -63,7 +66,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              user?.email ?? 'Guest mode • Not signed in',
+                              user?.email ?? s.guestMode,
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: Colors.grey.shade600,
                               ),
@@ -72,7 +75,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Edit Profile',
+                        tooltip: s.editProfile,
                         icon: const Icon(Icons.edit_outlined),
                         onPressed: () => _showEditProfileSheet(context),
                       ),
@@ -86,7 +89,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                           child: FilledButton(
                             onPressed: () =>
                                 Navigator.pushNamed(context, AppRoutes.login),
-                            child: const Text('Sign In'),
+                            child: Text(s.signIn),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -96,7 +99,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                               context,
                               AppRoutes.register,
                             ),
-                            child: const Text('Create Account'),
+                            child: Text(s.createAccount),
                           ),
                         ),
                       ],
@@ -110,11 +113,11 @@ class ProfileSettingsScreen extends StatelessWidget {
                           ScaffoldMessenger.of(context)
                             ..clearSnackBars()
                             ..showSnackBar(
-                              const SnackBar(content: Text('Signed out')),
+                              SnackBar(content: Text(s.signedOut)),
                             );
                         },
                         icon: const Icon(Icons.logout_rounded, size: 18),
-                        label: const Text('Sign Out'),
+                        label: Text(s.signOut),
                       ),
                     ),
                 ],
@@ -123,7 +126,7 @@ class ProfileSettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            'App Preferences',
+            s.appPreferences,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w700,
             ),
@@ -134,36 +137,32 @@ class ProfileSettingsScreen extends StatelessWidget {
               children: [
                 SwitchListTile(
                   secondary: const Icon(Icons.dark_mode_outlined),
-                  title: const Text('Dark Mode'),
-                  subtitle: const Text('Use dark appearance across Marketra'),
+                  title: Text(s.darkMode),
+                  subtitle: Text(s.darkModeSub),
                   value: appState.darkMode,
                   onChanged: appState.setDarkMode,
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
                   secondary: const Icon(Icons.text_fields_rounded),
-                  title: const Text('Large Reading Text'),
-                  subtitle: const Text(
-                    'Increase text size for easier legal reading',
-                  ),
+                  title: Text(s.largeReadingText),
+                  subtitle: Text(s.largeReadingTextSub),
                   value: appState.largeTextEnabled,
                   onChanged: appState.setLargeTextEnabled,
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
                   secondary: const Icon(Icons.notifications_outlined),
-                  title: const Text('Legal & Dispute Alerts'),
-                  subtitle: const Text(
-                    'Reminders for dispute follow-ups and new legal tips',
-                  ),
+                  title: Text(s.legalDisputeAlerts),
+                  subtitle: Text(s.legalDisputeAlertsSub),
                   value: appState.legalAlertsEnabled,
                   onChanged: appState.setLegalAlertsEnabled,
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.translate_rounded),
-                  title: const Text('Preferred Language'),
-                  subtitle: Text(appState.preferredLanguage),
+                  title: Text(s.preferredLanguage),
+                  subtitle: Text(_languageDisplay(appState.preferredLanguage)),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => _showLanguagePicker(context),
                 ),
@@ -178,14 +177,14 @@ class ProfileSettingsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'About ${AppConstants.appName}',
+                    s.appName,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    AppConstants.legalDisclaimer,
+                    s.legalDisclaimer,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: Colors.grey.shade700,
                       height: 1.4,
@@ -328,7 +327,7 @@ class ProfileSettingsScreen extends StatelessWidget {
               ),
               ..._languages.map(
                 (lang) => ListTile(
-                  title: Text(lang),
+                  title: Text(_languageDisplay(lang)),
                   trailing: appState.preferredLanguage == lang
                       ? Icon(
                           Icons.check_rounded,

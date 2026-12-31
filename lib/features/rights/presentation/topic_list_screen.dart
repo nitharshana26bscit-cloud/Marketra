@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/tamil_content.dart';
+import '../../../core/state/app_state.dart';
 import '../domain/legal_topic.dart';
 
 /// Displays all legal awareness guides within a selected [LegalCategory].
@@ -12,9 +14,10 @@ class TopicListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isTamil = AppStateScope.of(context).isTamil;
 
     return Scaffold(
-      appBar: AppBar(title: Text(category.title)),
+      appBar: AppBar(title: Text(TamilContent.categoryTitle(category, isTamil))),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: category.topics.length + 1,
@@ -24,7 +27,7 @@ class TopicListScreen extends StatelessWidget {
             return Padding(
               padding: const EdgeInsets.only(bottom: 4),
               child: Text(
-                category.subtitle,
+                TamilContent.categorySubtitle(category, isTamil),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: Colors.grey.shade700,
                   fontWeight: FontWeight.w500,
@@ -41,7 +44,7 @@ class TopicListScreen extends StatelessWidget {
                 vertical: 10,
               ),
               title: Text(
-                topic.title,
+                TamilContent.topicTitle(topic, isTamil),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               subtitle: Padding(

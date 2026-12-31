@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/app_strings.dart';
+import '../../../core/l10n/tamil_content.dart';
 import '../../../core/state/app_state.dart';
 import '../../../shared/widgets/official_source_chip.dart';
 import '../data/legal_tips_data.dart';
@@ -13,9 +15,10 @@ class LegalTipsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final s = AppStrings.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Everyday Legal Tips')),
+      appBar: AppBar(title: Text(s.everydayLegalTips)),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: kLegalTips.length + 1,
@@ -106,7 +109,7 @@ class _LegalTipCard extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              tip.title,
+              TamilContent.tipTitle(tip.id, tip.title, appState.isTamil),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),

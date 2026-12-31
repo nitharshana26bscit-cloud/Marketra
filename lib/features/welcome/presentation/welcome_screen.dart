@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
-import '../../../core/constants/app_constants.dart';
+import '../../../core/l10n/app_strings.dart';
+import '../../../core/state/app_state.dart';
 
 /// Initial welcome screen introducing Marketra with its logo, name,
-/// and tagline before entering the main legal awareness dashboard.
+/// tagline, and English/Tamil language selector.
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
@@ -12,6 +13,8 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final appState = AppStateScope.of(context);
+    final s = AppStrings.of(context);
 
     return Scaffold(
       body: SafeArea(
@@ -19,11 +22,30 @@ class WelcomeScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
           child: Column(
             children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: SegmentedButton<String>(
+                  segments: const [
+                    ButtonSegment<String>(
+                      value: 'English',
+                      label: Text('English'),
+                    ),
+                    ButtonSegment<String>(
+                      value: 'Tamil',
+                      label: Text('தமிழ்'),
+                    ),
+                  ],
+                  selected: {appState.preferredLanguage},
+                  onSelectionChanged: (selection) {
+                    appState.setPreferredLanguage(selection.first);
+                  },
+                ),
+              ),
               const Spacer(flex: 2),
               const _MarketraLogo(),
               const SizedBox(height: 24),
               Text(
-                AppConstants.appName,
+                s.appName,
                 style: theme.textTheme.headlineLarge?.copyWith(
                   fontWeight: FontWeight.w800,
                   color: colorScheme.primary,
@@ -32,7 +54,7 @@ class WelcomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'legal awareness made simple',
+                s.tagline,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleMedium?.copyWith(
                   color: Colors.grey.shade700,
@@ -52,9 +74,9 @@ class WelcomeScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  child: const Text(
-                    'Get Started',
-                    style: TextStyle(
+                  child: Text(
+                    s.getStarted,
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
@@ -74,9 +96,9 @@ class WelcomeScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  child: const Text(
-                    'Create Account',
-                    style: TextStyle(
+                  child: Text(
+                    s.createAccount,
+                    style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                     ),
@@ -88,11 +110,12 @@ class WelcomeScreen extends StatelessWidget {
                 onPressed: () {
                   Navigator.pushNamed(context, AppRoutes.login);
                 },
-                child: const Text('Already have an account? Sign In'),
+                child: Text(s.alreadyHaveAccount),
               ),
               const SizedBox(height: 6),
               Text(
-                'Know your rights under Indian law',
+                s.knowYourRightsIndia,
+                textAlign: TextAlign.center,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: Colors.grey.shade600,
                 ),

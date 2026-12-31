@@ -60,6 +60,7 @@ class AppState extends ChangeNotifier {
   bool get largeTextEnabled => _largeTextEnabled;
   bool get legalAlertsEnabled => _legalAlertsEnabled;
   String get preferredLanguage => _preferredLanguage;
+  bool get isTamil => _preferredLanguage == 'Tamil';
 
   /// Updates the signed-in user's name and email, or the guest display name.
   ///

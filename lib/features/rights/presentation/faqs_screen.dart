@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/app_strings.dart';
 import '../../../shared/widgets/official_source_chip.dart';
 import '../data/faqs_data.dart';
 import '../domain/faq_item.dart';
@@ -34,7 +35,7 @@ class _FaqsScreenState extends State<FaqsScreen> {
     final faqs = _filteredFaqs;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Frequently Asked Questions')),
+      appBar: AppBar(title: Text(AppStrings.of(context).faqsTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

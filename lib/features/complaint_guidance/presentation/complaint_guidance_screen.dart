@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../data/complaint_guidance_data.dart';
 import '../domain/complaint_step.dart';
 
@@ -15,7 +16,7 @@ class ComplaintGuidanceScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Complaint Guidance')),
+      appBar: AppBar(title: Text(AppStrings.of(context).complaintGuidance)),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: kComplaintSteps.length + 1,

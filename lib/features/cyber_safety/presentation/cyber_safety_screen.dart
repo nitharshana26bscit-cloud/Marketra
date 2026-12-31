@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/app_strings.dart';
 import '../../../shared/widgets/official_source_chip.dart';
 import '../data/cyber_safety_data.dart';
 import '../domain/cyber_safety_guide.dart';
@@ -15,7 +16,7 @@ class CyberSafetyScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Cyber Safety')),
+      appBar: AppBar(title: Text(AppStrings.of(context).cyberSafety)),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: kCyberSafetyGuides.length + 1,

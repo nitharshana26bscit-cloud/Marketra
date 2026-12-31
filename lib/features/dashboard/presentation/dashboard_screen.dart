@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
-import '../../../core/constants/app_constants.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/state/app_state.dart';
 import '../../../shared/widgets/category_card.dart';
 import '../../disputes/domain/dispute_record.dart';
@@ -23,21 +23,24 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final appState = AppStateScope.of(context);
+    final s = AppStrings.of(context);
 
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
         _SearchEntryBar(
+          hint: s.searchPlaceholder,
           onTap: () => Navigator.pushNamed(context, AppRoutes.search),
         ),
         const SizedBox(height: 18),
         _DisputesSummaryCard(
           disputes: appState.disputes,
+          strings: s,
           onViewAll: () => onNavigateTab(3),
         ),
         const SizedBox(height: 18),
         Text(
-          'Quick Navigation',
+          s.quickNavigation,
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w700,
           ),
@@ -52,29 +55,35 @@ class DashboardScreen extends StatelessWidget {
           childAspectRatio: 1.45,
           children: [
             _QuickNavCard(
-              title: 'Legal Topics',
-              subtitle: '${kLegalCategories.length} categories',
+              title: s.legalTopics,
+              subtitle: s.isTamil
+                  ? '${kLegalCategories.length} பிரிவுகள்'
+                  : '${kLegalCategories.length} categories',
               icon: Icons.menu_book_rounded,
               color: const Color(0xFF1E40AF),
               onTap: () => onNavigateTab(1),
             ),
             _QuickNavCard(
-              title: 'Search',
-              subtitle: 'Find laws & rights',
+              title: s.search,
+              subtitle: s.findLawsAndRights,
               icon: Icons.search_rounded,
               color: const Color(0xFF6D28D9),
               onTap: () => Navigator.pushNamed(context, AppRoutes.search),
             ),
             _QuickNavCard(
-              title: 'Saved Items',
-              subtitle: '${appState.savedCount} bookmarked',
+              title: s.savedItems,
+              subtitle: s.isTamil
+                  ? '${appState.savedCount} சேமித்தவை'
+                  : '${appState.savedCount} bookmarked',
               icon: Icons.bookmark_rounded,
               color: const Color(0xFFB45309),
               onTap: () => onNavigateTab(2),
             ),
             _QuickNavCard(
-              title: 'Dispute Records',
-              subtitle: '${appState.disputeCount} logged',
+              title: s.disputeRecords,
+              subtitle: s.isTamil
+                  ? '${appState.disputeCount} பதிவுகள்'
+                  : '${appState.disputeCount} logged',
               icon: Icons.receipt_long_rounded,
               color: const Color(0xFF047857),
               onTap: () => onNavigateTab(3),
@@ -83,6 +92,7 @@ class DashboardScreen extends StatelessWidget {
         ),
         const SizedBox(height: 18),
         _HelplineBanner(
+          strings: s,
           onTap: () => Navigator.pushNamed(context, AppRoutes.helplines),
         ),
         const SizedBox(height: 20),
@@ -90,7 +100,7 @@ class DashboardScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Basic Rights',
+              s.basicRights,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
@@ -98,7 +108,7 @@ class DashboardScreen extends StatelessWidget {
             TextButton(
               onPressed: () =>
                   Navigator.pushNamed(context, AppRoutes.basicRights),
-              child: const Text('See all'),
+              child: Text(s.seeAll),
             ),
           ],
         ),
@@ -123,9 +133,9 @@ class DashboardScreen extends StatelessWidget {
                 color: Color(0xFF047857),
               ),
             ),
-            title: const Text(
-              'Consumer Rights',
-              style: TextStyle(fontWeight: FontWeight.w700),
+            title: Text(
+              s.consumerRights,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             subtitle: const Text(
               'Customer protection, refunds, returns & complaints',
@@ -148,9 +158,9 @@ class DashboardScreen extends StatelessWidget {
                 color: Color(0xFFBE185D),
               ),
             ),
-            title: const Text(
-              "Women's Rights",
-              style: TextStyle(fontWeight: FontWeight.w700),
+            title: Text(
+              s.womensRights,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             subtitle: const Text(
               'Domestic safety, POSH Act, arrest safeguards & official links',
@@ -173,9 +183,9 @@ class DashboardScreen extends StatelessWidget {
                 color: Color(0xFF0369A1),
               ),
             ),
-            title: const Text(
-              "Children's Rights",
-              style: TextStyle(fontWeight: FontWeight.w700),
+            title: Text(
+              s.childrensRights,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             subtitle: const Text(
               'RTE education, child labour, POCSO & official links',
@@ -198,9 +208,9 @@ class DashboardScreen extends StatelessWidget {
                 color: Color(0xFF6D28D9),
               ),
             ),
-            title: const Text(
-              'Cyber Safety',
-              style: TextStyle(fontWeight: FontWeight.w700),
+            title: Text(
+              s.cyberSafety,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             subtitle: const Text(
               'Online safety tips, UPI scams & 1930 cybercrime reporting',
@@ -223,9 +233,9 @@ class DashboardScreen extends StatelessWidget {
                 color: Color(0xFFB45309),
               ),
             ),
-            title: const Text(
-              'Traffic Rules & Road Safety',
-              style: TextStyle(fontWeight: FontWeight.w700),
+            title: Text(
+              s.trafficRulesTitle,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             subtitle: const Text(
               'Helmets, seatbelts, e-Challan & Good Samaritan law',
@@ -248,9 +258,9 @@ class DashboardScreen extends StatelessWidget {
                 color: Color(0xFF0F766E),
               ),
             ),
-            title: const Text(
-              'Legal Tips',
-              style: TextStyle(fontWeight: FontWeight.w700),
+            title: Text(
+              s.legalTips,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             subtitle: const Text(
               'Short everyday awareness tips & supporting official links',
@@ -273,9 +283,9 @@ class DashboardScreen extends StatelessWidget {
                 color: Color(0xFF1E40AF),
               ),
             ),
-            title: const Text(
-              'Complaint Guidance',
-              style: TextStyle(fontWeight: FontWeight.w700),
+            title: Text(
+              s.complaintGuidance,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             subtitle: const Text(
               'Simple 5-step guide for preparing & submitting a complaint',
@@ -299,9 +309,9 @@ class DashboardScreen extends StatelessWidget {
                 color: Color(0xFF4338CA),
               ),
             ),
-            title: const Text(
-              'FAQs',
-              style: TextStyle(fontWeight: FontWeight.w700),
+            title: Text(
+              s.faqs,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             subtitle: const Text(
               'Quick answers by topic category & official references',
@@ -315,14 +325,14 @@ class DashboardScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Legal Awareness Categories',
+              s.legalAwarenessCategories,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
             ),
             TextButton(
               onPressed: () => onNavigateTab(1),
-              child: const Text('Browse all'),
+              child: Text(s.browseAll),
             ),
           ],
         ),
@@ -370,7 +380,7 @@ class DashboardScreen extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  AppConstants.legalDisclaimer,
+                  s.legalDisclaimer,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: Colors.amber.shade900,
                   ),
@@ -387,10 +397,12 @@ class DashboardScreen extends StatelessWidget {
 class _DisputesSummaryCard extends StatelessWidget {
   const _DisputesSummaryCard({
     required this.disputes,
+    required this.strings,
     required this.onViewAll,
   });
 
   final List<DisputeRecord> disputes;
+  final AppStrings strings;
   final VoidCallback onViewAll;
 
   @override
@@ -414,14 +426,14 @@ class _DisputesSummaryCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Marketplace Disputes Summary',
+                  strings.disputesSummary,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 TextButton(
                   onPressed: onViewAll,
-                  child: const Text('Manage'),
+                  child: Text(strings.manage),
                 ),
               ],
             ),
@@ -429,19 +441,19 @@ class _DisputesSummaryCard extends StatelessWidget {
             Row(
               children: [
                 _StatusMetric(
-                  label: 'Open',
+                  label: strings.statusOpen,
                   count: openCount,
                   color: DisputeStatus.open.color,
                 ),
                 const SizedBox(width: 8),
                 _StatusMetric(
-                  label: 'Escalated',
+                  label: strings.statusEscalated,
                   count: escalatedCount,
                   color: DisputeStatus.escalated.color,
                 ),
                 const SizedBox(width: 8),
                 _StatusMetric(
-                  label: 'Resolved',
+                  label: strings.statusResolved,
                   count: resolvedCount,
                   color: DisputeStatus.resolved.color,
                 ),
@@ -449,7 +461,9 @@ class _DisputesSummaryCard extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'Total Logged: ${disputes.length} • Disputed Value: ₹$totalAmount',
+              strings.isTamil
+                  ? 'மொத்த பதிவுகள்: ${disputes.length} • புகார் மதிப்பு: ₹$totalAmount'
+                  : 'Total Logged: ${disputes.length} • Disputed Value: ₹$totalAmount',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: Colors.grey.shade700,
                 fontWeight: FontWeight.w600,
@@ -545,8 +559,12 @@ class _StatusMetric extends StatelessWidget {
 }
 
 class _SearchEntryBar extends StatelessWidget {
-  const _SearchEntryBar({required this.onTap});
+  const _SearchEntryBar({
+    required this.hint,
+    required this.onTap,
+  });
 
+  final String hint;
   final VoidCallback onTap;
 
   @override
@@ -565,9 +583,12 @@ class _SearchEntryBar extends StatelessWidget {
           children: [
             Icon(Icons.search_rounded, color: Colors.grey.shade600),
             const SizedBox(width: 10),
-            Text(
-              'Search rights, BNSS, RTI, cyber fraud...',
-              style: TextStyle(color: Colors.grey.shade600, fontSize: 15),
+            Expanded(
+              child: Text(
+                hint,
+                style: TextStyle(color: Colors.grey.shade600, fontSize: 15),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
@@ -649,8 +670,12 @@ class _QuickNavCard extends StatelessWidget {
 }
 
 class _HelplineBanner extends StatelessWidget {
-  const _HelplineBanner({required this.onTap});
+  const _HelplineBanner({
+    required this.strings,
+    required this.onTap,
+  });
 
+  final AppStrings strings;
   final VoidCallback onTap;
 
   @override
@@ -678,22 +703,22 @@ class _HelplineBanner extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 14),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'India Legal Aid & Helplines',
-                      style: TextStyle(
+                      strings.indiaLegalAidHelplines,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                       ),
                     ),
-                    SizedBox(height: 2),
+                    const SizedBox(height: 2),
                     Text(
-                      '112 Emergency • 1930 Cyber • 15100 NALSA',
-                      style: TextStyle(
+                      strings.helplineBannerSub,
+                      style: const TextStyle(
                         color: Colors.white70,
                         fontSize: 12,
                       ),

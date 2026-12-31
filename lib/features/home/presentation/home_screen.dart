@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
-import '../../../core/constants/app_constants.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/state/app_state.dart';
 import '../../dashboard/presentation/dashboard_screen.dart';
 import '../../disputes/presentation/disputes_screen.dart';
@@ -29,55 +29,56 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final appState = AppStateScope.of(context);
     final user = appState.currentUser;
+    final s = AppStrings.of(context);
 
     return Scaffold(
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              AppConstants.appName,
-              style: TextStyle(fontWeight: FontWeight.w700),
+            Text(
+              s.appName,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             Text(
               user != null
-                  ? 'Welcome, ${user.name}'
-                  : 'Legal awareness made simple',
+                  ? (s.isTamil ? 'வருக, ${user.name}' : 'Welcome, ${user.name}')
+                  : s.taglineTitle,
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
             ),
           ],
         ),
         actions: [
           IconButton(
-            tooltip: 'Search Legal Guides',
+            tooltip: s.searchLegalGuides,
             icon: const Icon(Icons.search_rounded),
             onPressed: () => Navigator.pushNamed(context, AppRoutes.search),
           ),
           IconButton(
-            tooltip: 'Legal Helplines',
+            tooltip: s.legalHelplines,
             icon: const Icon(Icons.support_agent_rounded),
             onPressed: () => Navigator.pushNamed(context, AppRoutes.helplines),
           ),
           IconButton(
-            tooltip: 'Profile & Settings',
+            tooltip: s.profileAndSettings,
             icon: const Icon(Icons.person_outline_rounded),
             onPressed: () =>
                 Navigator.pushNamed(context, AppRoutes.profileSettings),
           ),
           if (user == null)
             IconButton(
-              tooltip: 'Sign In',
+              tooltip: s.signIn,
               icon: const Icon(Icons.login_rounded),
               onPressed: () => Navigator.pushNamed(context, AppRoutes.login),
             )
           else
             IconButton(
-              tooltip: 'Sign Out',
+              tooltip: s.signOut,
               icon: const Icon(Icons.logout_rounded),
               onPressed: () {
                 appState.signOut();
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Signed out')),
+                  SnackBar(content: Text(s.signedOut)),
                 );
               },
             ),
@@ -93,26 +94,26 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: _selectTab,
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: 'Home',
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home_rounded),
+            label: s.navHome,
           ),
           NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book_rounded),
-            label: 'Topics',
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book_rounded),
+            label: s.navTopics,
           ),
           NavigationDestination(
-            icon: Icon(Icons.bookmark_border_rounded),
-            selectedIcon: Icon(Icons.bookmark_rounded),
-            label: 'Saved',
+            icon: const Icon(Icons.bookmark_border_rounded),
+            selectedIcon: const Icon(Icons.bookmark_rounded),
+            label: s.navSaved,
           ),
           NavigationDestination(
-            icon: Icon(Icons.receipt_long_outlined),
-            selectedIcon: Icon(Icons.receipt_long_rounded),
-            label: 'Disputes',
+            icon: const Icon(Icons.receipt_long_outlined),
+            selectedIcon: const Icon(Icons.receipt_long_rounded),
+            label: s.navDisputes,
           ),
         ],
       ),

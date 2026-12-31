@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/app_strings.dart';
+import '../../../core/l10n/tamil_content.dart';
 import '../../../shared/widgets/official_source_chip.dart';
 import '../data/consumer_rights_data.dart';
 import '../domain/consumer_guide.dart';
@@ -14,9 +16,10 @@ class ConsumerRightsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final s = AppStrings.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Consumer Rights')),
+      appBar: AppBar(title: Text(s.consumerRights)),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: kConsumerGuides.length + 1,
@@ -96,6 +99,7 @@ class _ConsumerGuideCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final s = AppStrings.of(context);
 
     return Card(
       child: Padding(
@@ -104,7 +108,7 @@ class _ConsumerGuideCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              guide.title,
+              TamilContent.consumerTitle(guide.id, guide.title, s.isTamil),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
