@@ -45,6 +45,27 @@ class AppState extends ChangeNotifier {
     _currentUser = null;
     notifyListeners();
   }
+
+  /// Verifies [email] and [password] against the stored salted hash.
+  ///
+  /// Throws a [StateError] with a helpful message if credentials do not match.
+  UserAccount loginWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) {
+    final normalizedEmail = email.trim().toLowerCase();
+    final account = _accountsByEmail[normalizedEmail];
+    if (account == null ||
+        !PasswordHasher.verifyPassword(password, account.passwordHash)) {
+      throw StateError(
+        'Incorrect email or password. Please check your details or create an account.',
+      );
+    }
+
+    _currentUser = account;
+    notifyListeners();
+    return account;
+  }
   final Set<String> _savedTopicIds = {'zero_fir'};
 
   final List<DisputeRecord> _disputes = [

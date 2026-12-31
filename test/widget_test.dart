@@ -49,6 +49,39 @@ void main() {
         PasswordHasher.verifyPassword('SecurePass1', user.passwordHash),
         isTrue,
       );
+
+      // Sign out and test LoginScreen validation, error message, and success
+      await tester.tap(find.byTooltip('Sign Out'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Sign In'));
+      await tester.pumpAndSettle();
+      expect(find.text('Welcome Back'), findsOneWidget);
+
+      // Empty submit shows validation errors
+      await tester.tap(find.widgetWithText(FilledButton, 'Sign In'));
+      await tester.pump();
+      expect(find.text('Please enter your email address.'), findsOneWidget);
+      expect(find.text('Please enter your password.'), findsOneWidget);
+
+      // Wrong password shows helpful error message
+      final loginFields = find.byType(TextFormField);
+      await tester.enterText(loginFields.at(0), 'aarav@example.com');
+      await tester.enterText(loginFields.at(1), 'WrongPass1');
+      await tester.tap(find.widgetWithText(FilledButton, 'Sign In'));
+      await tester.pump();
+      expect(
+        find.text(
+          'Incorrect email or password. Please check your details or create an account.',
+        ),
+        findsOneWidget,
+      );
+
+      // Correct password signs in and navigates to Home
+      await tester.enterText(loginFields.at(1), 'SecurePass1');
+      await tester.tap(find.widgetWithText(FilledButton, 'Sign In'));
+      await tester.pumpAndSettle();
+      expect(find.text('Welcome, Aarav Sharma'), findsOneWidget);
     },
   );
 

@@ -83,7 +83,14 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 6),
+              TextButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, AppRoutes.login);
+                },
+                child: const Text('Already have an account? Sign In'),
+              ),
+              const SizedBox(height: 6),
               Text(
                 'Know your rights under Indian law',
                 style: theme.textTheme.bodySmall?.copyWith(

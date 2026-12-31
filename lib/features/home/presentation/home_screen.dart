@@ -61,9 +61,20 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           if (user == null)
             IconButton(
-              tooltip: 'Create Account',
-              icon: const Icon(Icons.person_add_alt_1_rounded),
-              onPressed: () => Navigator.pushNamed(context, AppRoutes.register),
+              tooltip: 'Sign In',
+              icon: const Icon(Icons.login_rounded),
+              onPressed: () => Navigator.pushNamed(context, AppRoutes.login),
+            )
+          else
+            IconButton(
+              tooltip: 'Sign Out',
+              icon: const Icon(Icons.logout_rounded),
+              onPressed: () {
+                appState.signOut();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Signed out')),
+                );
+              },
             ),
         ],
       ),
