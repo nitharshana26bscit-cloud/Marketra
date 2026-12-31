@@ -112,10 +112,25 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Search'));
       await tester.pumpAndSettle();
+
+      // Search Legal Topics
       await tester.enterText(find.byType(TextField), 'RTI Application');
       await tester.pump();
-      expect(find.text('Search Results (1)'), findsOneWidget);
+      expect(find.text('Legal Topics (1)'), findsOneWidget);
       expect(find.text('How to File an RTI Application'), findsOneWidget);
+
+      // Search FAQs & Dispute Records together
+      await tester.enterText(find.byType(TextField), 'Refund');
+      await tester.pump();
+      expect(find.text('FAQs (1)'), findsOneWidget);
+      expect(find.text('Dispute Records (1)'), findsOneWidget);
+      expect(find.text('Delayed E-Commerce Refund'), findsOneWidget);
+
+      // Empty state when nothing matches
+      await tester.enterText(find.byType(TextField), 'xyznonexistent');
+      await tester.pump();
+      expect(find.text('No results found for "xyznonexistent"'), findsOneWidget);
+      expect(find.text('Clear Search'), findsOneWidget);
 
       // Return to Home and scroll to Basic Rights & Legal Awareness Categories
       await tester.pageBack();
