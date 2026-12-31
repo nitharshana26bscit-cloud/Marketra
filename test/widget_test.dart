@@ -299,6 +299,12 @@ void main() {
         findsOneWidget,
       );
 
+      // Bookmark the first Legal Tip and its Official Reference
+      await tester.tap(find.byTooltip('Bookmark tip').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Bookmark reference').first);
+      await tester.pumpAndSettle();
+
       await tester.pageBack();
       await tester.pumpAndSettle();
 
@@ -372,8 +378,22 @@ void main() {
       // Navigate to Saved tab and open a topic detail to verify jurisdiction & official source
       await tester.tap(find.text('Saved'));
       await tester.pumpAndSettle();
-      expect(find.text('Saved Items (1)'), findsOneWidget);
+      expect(find.text('Saved Items (3)'), findsOneWidget);
+      expect(find.text('Legal Topics (1)'), findsOneWidget);
+      expect(find.text('Legal Tips (1)'), findsOneWidget);
       expect(find.text('Filing an FIR & Zero FIR'), findsOneWidget);
+      expect(find.text('Always Ask for a Bill or Invoice'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Official References (1)'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Official References (1)'), findsOneWidget);
+      expect(find.text('https://consumerhelpline.gov.in/'), findsOneWidget);
+
+      await tester.drag(find.byType(ListView).first, const Offset(0, 300));
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('Filing an FIR & Zero FIR'));
       await tester.pumpAndSettle();

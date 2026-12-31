@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../shared/widgets/official_source_chip.dart';
 import '../data/consumer_rights_data.dart';
 import '../domain/consumer_guide.dart';
 
@@ -141,27 +142,9 @@ class _ConsumerGuideCard extends StatelessWidget {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: guide.officialReferences.map((ref) {
-                return ActionChip(
-                  avatar: Icon(
-                    Icons.link_rounded,
-                    size: 16,
-                    color: theme.colorScheme.primary,
-                  ),
-                  label: Text(ref.label),
-                  tooltip: 'Copy ${ref.url}',
-                  onPressed: () {
-                    Clipboard.setData(ClipboardData(text: ref.url));
-                    ScaffoldMessenger.of(context)
-                      ..clearSnackBars()
-                      ..showSnackBar(
-                        SnackBar(
-                          content: Text('Copied official link: ${ref.url}'),
-                        ),
-                      );
-                  },
-                );
-              }).toList(),
+              children: guide.officialReferences
+                  .map((ref) => OfficialSourceChip(source: ref))
+                  .toList(),
             ),
           ],
         ),

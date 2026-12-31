@@ -1,6 +1,6 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/official_source_chip.dart';
 import '../data/faqs_data.dart';
 import '../domain/faq_item.dart';
 
@@ -103,29 +103,7 @@ class _FaqsScreenState extends State<FaqsScreen> {
                             ),
                           ),
                           const SizedBox(height: 10),
-                          ActionChip(
-                            avatar: Icon(
-                              Icons.link_rounded,
-                              size: 16,
-                              color: theme.colorScheme.primary,
-                            ),
-                            label: Text(faq.reference.label),
-                            tooltip: 'Copy ${faq.reference.url}',
-                            onPressed: () {
-                              Clipboard.setData(
-                                ClipboardData(text: faq.reference.url),
-                              );
-                              ScaffoldMessenger.of(context)
-                                ..clearSnackBars()
-                                ..showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      'Copied official link: ${faq.reference.url}',
-                                    ),
-                                  ),
-                                );
-                            },
-                          ),
+                          OfficialSourceChip(source: faq.reference),
                         ],
                       ),
                     ),

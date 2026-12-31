@@ -1,11 +1,12 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/state/app_state.dart';
+import '../../../shared/widgets/official_source_chip.dart';
 import '../data/legal_tips_data.dart';
 import '../domain/legal_tip.dart';
 
-/// Dedicated Legal Tips section with short everyday awareness tips and
-/// links to supporting official Indian information where available.
+/// Dedicated Legal Tips section with short everyday awareness tips,
+/// bookmark toggles, and links to supporting official Indian information.
 class LegalTipsScreen extends StatelessWidget {
   const LegalTipsScreen({super.key});
 
@@ -45,6 +46,8 @@ class _LegalTipCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final appState = AppStateScope.of(context);
+    final isSaved = appState.isTipSaved(tip.id);
     final source = tip.officialSource;
 
     return Card(
@@ -53,22 +56,55 @@ class _LegalTipCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.secondary.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                tip.category,
-                style: TextStyle(
-                  color: theme.colorScheme.secondary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.secondary.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    tip.category,
+                    style: TextStyle(
+                      color: theme.colorScheme.secondary,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
-              ),
+                const Spacer(),
+                IconButton(
+                  tooltip: isSaved ? 'Remove tip bookmark' : 'Bookmark tip',
+                  icon: Icon(
+                    isSaved
+                        ? Icons.bookmark_rounded
+                        : Icons.bookmark_border_rounded,
+                    color: isSaved
+                        ? theme.colorScheme.primary
+                        : Colors.grey.shade600,
+                  ),
+                  onPressed: () {
+                    appState.toggleSavedTip(tip.id);
+                    ScaffoldMessenger.of(context)
+                      ..clearSnackBars()
+                      ..showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            isSaved
+                                ? 'Removed tip from Bookmarks'
+                                : 'Bookmarked tip',
+                          ),
+                        ),
+                      );
+                  },
+                ),
+              ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 6),
             Text(
               tip.title,
               style: theme.textTheme.titleMedium?.copyWith(
@@ -82,25 +118,7 @@ class _LegalTipCard extends StatelessWidget {
             ),
             if (source != null) ...[
               const SizedBox(height: 12),
-              ActionChip(
-                avatar: Icon(
-                  Icons.link_rounded,
-                  size: 16,
-                  color: theme.colorScheme.primary,
-                ),
-                label: Text(source.label),
-                tooltip: 'Copy ${source.url}',
-                onPressed: () {
-                  Clipboard.setData(ClipboardData(text: source.url));
-                  ScaffoldMessenger.of(context)
-                    ..clearSnackBars()
-                    ..showSnackBar(
-                      SnackBar(
-                        content: Text('Copied official link: ${source.url}'),
-                      ),
-                    );
-                },
-              ),
+              OfficialSourceChip(source: source),
             ],
           ],
         ),

@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/state/app_state.dart';
+import '../../../shared/widgets/official_source_chip.dart';
 import '../domain/legal_topic.dart';
 
 /// Detailed view of an Indian legal awareness topic with key rights and steps.
@@ -121,29 +122,7 @@ class TopicDetailScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 8),
-                  ActionChip(
-                    avatar: Icon(
-                      Icons.link_rounded,
-                      size: 16,
-                      color: theme.colorScheme.primary,
-                    ),
-                    label: Text(topic.officialSource.label),
-                    tooltip: 'Copy ${topic.officialSource.url}',
-                    onPressed: () {
-                      Clipboard.setData(
-                        ClipboardData(text: topic.officialSource.url),
-                      );
-                      ScaffoldMessenger.of(context)
-                        ..clearSnackBars()
-                        ..showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              'Copied official link: ${topic.officialSource.url}',
-                            ),
-                          ),
-                        );
-                    },
-                  ),
+                  OfficialSourceChip(source: topic.officialSource),
                 ],
               ),
             ),

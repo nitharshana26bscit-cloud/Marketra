@@ -2,7 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/auth/domain/user_account.dart';
 import '../../features/disputes/domain/dispute_record.dart';
+import '../../features/legal_tips/data/legal_tips_data.dart';
+import '../../features/legal_tips/domain/legal_tip.dart';
 import '../../features/rights/data/legal_topics_data.dart';
+import '../../features/rights/domain/basic_right.dart';
 import '../../features/rights/domain/legal_topic.dart';
 import '../security/password_hasher.dart';
 
@@ -67,6 +70,8 @@ class AppState extends ChangeNotifier {
     return account;
   }
   final Set<String> _savedTopicIds = {'zero_fir'};
+  final Set<String> _savedTipIds = {};
+  final Map<String, OfficialSource> _savedReferences = {};
 
   final List<DisputeRecord> _disputes = [
     const DisputeRecord(
@@ -96,15 +101,45 @@ class AppState extends ChangeNotifier {
         .toList();
   }
 
-  int get savedCount => _savedTopicIds.length;
+  List<LegalTip> get savedTips {
+    return kLegalTips.where((tip) => _savedTipIds.contains(tip.id)).toList();
+  }
+
+  List<OfficialSource> get savedReferences =>
+      List.unmodifiable(_savedReferences.values);
+
+  int get savedCount =>
+      _savedTopicIds.length + _savedTipIds.length + _savedReferences.length;
 
   bool isTopicSaved(String topicId) => _savedTopicIds.contains(topicId);
+
+  bool isTipSaved(String tipId) => _savedTipIds.contains(tipId);
+
+  bool isReferenceSaved(String url) => _savedReferences.containsKey(url);
 
   void toggleSavedTopic(String topicId) {
     if (_savedTopicIds.contains(topicId)) {
       _savedTopicIds.remove(topicId);
     } else {
       _savedTopicIds.add(topicId);
+    }
+    notifyListeners();
+  }
+
+  void toggleSavedTip(String tipId) {
+    if (_savedTipIds.contains(tipId)) {
+      _savedTipIds.remove(tipId);
+    } else {
+      _savedTipIds.add(tipId);
+    }
+    notifyListeners();
+  }
+
+  void toggleSavedReference(OfficialSource source) {
+    if (_savedReferences.containsKey(source.url)) {
+      _savedReferences.remove(source.url);
+    } else {
+      _savedReferences[source.url] = source;
     }
     notifyListeners();
   }

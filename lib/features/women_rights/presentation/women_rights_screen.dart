@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/official_source_chip.dart';
 import '../data/women_rights_data.dart';
 import '../domain/women_right_guide.dart';
 
@@ -122,27 +123,9 @@ class _WomenRightCard extends StatelessWidget {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: guide.officialSources.map((source) {
-                return ActionChip(
-                  avatar: Icon(
-                    Icons.link_rounded,
-                    size: 16,
-                    color: theme.colorScheme.primary,
-                  ),
-                  label: Text(source.label),
-                  tooltip: 'Copy ${source.url}',
-                  onPressed: () {
-                    Clipboard.setData(ClipboardData(text: source.url));
-                    ScaffoldMessenger.of(context)
-                      ..clearSnackBars()
-                      ..showSnackBar(
-                        SnackBar(
-                          content: Text('Copied official link: ${source.url}'),
-                        ),
-                      );
-                  },
-                );
-              }).toList(),
+              children: guide.officialSources
+                  .map((source) => OfficialSourceChip(source: source))
+                  .toList(),
             ),
           ],
         ),
