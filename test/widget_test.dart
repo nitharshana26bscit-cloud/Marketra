@@ -402,6 +402,14 @@ void main() {
       await tester.tap(find.text('Topics'));
       await tester.pumpAndSettle();
       expect(find.text('Fundamental Rights'), findsOneWidget);
+
+      // Open Legal Helplines and verify official source & last checked date
+      await tester.tap(find.byTooltip('Legal Helplines'));
+      await tester.pumpAndSettle();
+      expect(find.text('Legal Aid & Helplines'), findsOneWidget);
+      expect(find.text('NALSA Free Legal Aid'), findsOneWidget);
+      expect(find.text('Source: NALSA (nalsa.gov.in)'), findsOneWidget);
+      expect(find.text('Checked: 31 Dec 2026'), findsWidgets);
     },
   );
 }
