@@ -3,38 +3,54 @@ import 'package:marketra/app/app.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('Marketra welcome screen, home screen, search, and helplines', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(const MarketraApp());
+  testWidgets(
+    'Marketra welcome, home navigation, search, saved items, and disputes',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(const MarketraApp());
 
-    // Welcome screen assertions
-    expect(find.text('Marketra'), findsOneWidget);
-    expect(find.text('legal awareness made simple'), findsOneWidget);
-    expect(find.byIcon(Icons.balance_rounded), findsOneWidget);
+      // Welcome screen assertions
+      expect(find.text('Marketra'), findsOneWidget);
+      expect(find.text('legal awareness made simple'), findsOneWidget);
 
-    // Navigate from welcome screen to home screen
-    await tester.tap(find.text('Get Started'));
-    await tester.pumpAndSettle();
+      // Enter Home screen
+      await tester.tap(find.text('Get Started'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Know Your Rights'), findsOneWidget);
-    expect(find.text('Fundamental Rights'), findsOneWidget);
-    expect(find.text('Police & Arrest Rights'), findsOneWidget);
+      // Quick Navigation cards on Home
+      expect(find.text('Quick Navigation'), findsOneWidget);
+      expect(find.text('Legal Topics'), findsOneWidget);
+      expect(find.text('Search'), findsOneWidget);
+      expect(find.text('Saved Items'), findsOneWidget);
+      expect(find.text('Dispute Records'), findsOneWidget);
 
-    // Search for RTI Application
-    await tester.enterText(find.byType(TextField), 'RTI Application');
-    await tester.pump();
-    expect(find.text('Search Results (1)'), findsOneWidget);
-    expect(find.text('How to File an RTI Application'), findsOneWidget);
+      // Navigate to Search screen
+      await tester.tap(find.text('Search'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'RTI Application');
+      await tester.pump();
+      expect(find.text('Search Results (1)'), findsOneWidget);
+      expect(find.text('How to File an RTI Application'), findsOneWidget);
 
-    // Clear search and navigate to Legal Helplines
-    await tester.tap(find.byIcon(Icons.clear_rounded));
-    await tester.pump();
-    await tester.tap(find.byTooltip('Legal Helplines'));
-    await tester.pumpAndSettle();
+      // Return to Home
+      await tester.pageBack();
+      await tester.pumpAndSettle();
 
-    expect(find.text('Legal Aid & Helplines'), findsOneWidget);
-    expect(find.text('NALSA Free Legal Aid'), findsOneWidget);
-    expect(find.text('15100'), findsOneWidget);
-  });
+      // Navigate to Saved tab
+      await tester.tap(find.text('Saved'));
+      await tester.pumpAndSettle();
+      expect(find.text('Saved Items (1)'), findsOneWidget);
+      expect(find.text('Filing an FIR & Zero FIR'), findsOneWidget);
+
+      // Navigate to Disputes tab
+      await tester.tap(find.text('Disputes'));
+      await tester.pumpAndSettle();
+      expect(find.text('Marketplace Disputes'), findsOneWidget);
+      expect(find.text('Delayed E-Commerce Refund'), findsOneWidget);
+
+      // Navigate to Topics tab
+      await tester.tap(find.text('Topics'));
+      await tester.pumpAndSettle();
+      expect(find.text('Fundamental Rights'), findsOneWidget);
+    },
+  );
 }

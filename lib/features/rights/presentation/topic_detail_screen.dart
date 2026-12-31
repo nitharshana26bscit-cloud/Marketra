@@ -1,6 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../../../core/state/app_state.dart';
 import '../domain/legal_topic.dart';
 
 /// Detailed view of an Indian legal awareness topic with key rights and steps.
@@ -12,9 +13,31 @@ class TopicDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final appState = AppStateScope.of(context);
+    final isSaved = appState.isTopicSaved(topic.id);
 
     return Scaffold(
-      appBar: AppBar(title: Text(topic.title)),
+      appBar: AppBar(
+        title: Text(topic.title),
+        actions: [
+          IconButton(
+            tooltip: isSaved ? 'Remove bookmark' : 'Save topic',
+            icon: Icon(
+              isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+            ),
+            onPressed: () {
+              appState.toggleSavedTopic(topic.id);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    isSaved ? 'Removed from Saved Items' : 'Saved for quick access',
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

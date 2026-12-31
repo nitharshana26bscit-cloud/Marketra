@@ -1,0 +1,130 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../features/disputes/domain/dispute_record.dart';
+import '../../features/rights/data/legal_topics_data.dart';
+import '../../features/rights/domain/legal_topic.dart';
+
+/// In-memory application state for saved legal topics and marketplace disputes.
+class AppState extends ChangeNotifier {
+  final Set<String> _savedTopicIds = {'zero_fir'};
+
+  final List<DisputeRecord> _disputes = [
+    const DisputeRecord(
+      id: 'd1',
+      title: 'Delayed E-Commerce Refund',
+      platform: 'Online Marketplace',
+      amountInr: 2499,
+      dateLabel: '18 Dec 2026',
+      status: DisputeStatus.open,
+      notes: 'Returned defective headphones; refund pending past 7 days.',
+    ),
+    const DisputeRecord(
+      id: 'd2',
+      title: 'Unauthorized UPI Debit',
+      platform: 'UPI Payment App',
+      amountInr: 1500,
+      dateLabel: '10 Dec 2026',
+      status: DisputeStatus.escalated,
+      notes: 'Reported to 1930 cyber helpline and bank grievance cell.',
+    ),
+  ];
+
+  List<LegalTopic> get savedTopics {
+    return kLegalCategories
+        .expand((category) => category.topics)
+        .where((topic) => _savedTopicIds.contains(topic.id))
+        .toList();
+  }
+
+  int get savedCount => _savedTopicIds.length;
+
+  bool isTopicSaved(String topicId) => _savedTopicIds.contains(topicId);
+
+  void toggleSavedTopic(String topicId) {
+    if (_savedTopicIds.contains(topicId)) {
+      _savedTopicIds.remove(topicId);
+    } else {
+      _savedTopicIds.add(topicId);
+    }
+    notifyListeners();
+  }
+
+  List<DisputeRecord> get disputes => List.unmodifiable(_disputes);
+
+  int get disputeCount => _disputes.length;
+
+  void addDispute({
+    required String title,
+    required String platform,
+    required int amountInr,
+    required String notes,
+  }) {
+    final now = DateTime.now();
+    final dateLabel = '${now.day} ${_monthShort(now.month)} ${now.year}';
+    _disputes.insert(
+      0,
+      DisputeRecord(
+        id: 'd_${now.microsecondsSinceEpoch}',
+        title: title,
+        platform: platform,
+        amountInr: amountInr,
+        dateLabel: dateLabel,
+        status: DisputeStatus.open,
+        notes: notes,
+      ),
+    );
+    notifyListeners();
+  }
+
+  void cycleDisputeStatus(String id) {
+    final index = _disputes.indexWhere((d) => d.id == id);
+    if (index == -1) return;
+
+    final current = _disputes[index].status;
+    final next = switch (current) {
+      DisputeStatus.open => DisputeStatus.escalated,
+      DisputeStatus.escalated => DisputeStatus.resolved,
+      DisputeStatus.resolved => DisputeStatus.open,
+    };
+    _disputes[index] = _disputes[index].copyWith(status: next);
+    notifyListeners();
+  }
+
+  void removeDispute(String id) {
+    _disputes.removeWhere((d) => d.id == id);
+    notifyListeners();
+  }
+
+  static String _monthShort(int month) {
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    return months[month - 1];
+  }
+}
+
+/// InheritedNotifier providing [AppState] to the widget tree.
+class AppStateScope extends InheritedNotifier<AppState> {
+  const AppStateScope({
+    super.key,
+    required AppState appState,
+    required super.child,
+  }) : super(notifier: appState);
+
+  static AppState of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<AppStateScope>();
+    assert(scope != null, 'No AppStateScope found in widget tree');
+    return scope!.notifier!;
+  }
+}
