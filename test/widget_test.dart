@@ -237,6 +237,33 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
 
+      // Open Traffic Rules & Road Safety section
+      await tester.scrollUntilVisible(
+        find.text('Traffic Rules & Road Safety'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Traffic Rules & Road Safety'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Highway Helpline: 1033 • Emergency: 112'),
+        findsOneWidget,
+      );
+      expect(find.text('Helmets, Seatbelts & Two-Wheeler Safety'), findsOneWidget);
+      await tester.drag(find.byType(ListView), const Offset(0, -120));
+      await tester.pumpAndSettle();
+      expect(find.text('Parivahan Sewa Portal'), findsOneWidget);
+
+      await tester.tap(find.text('Parivahan Sewa Portal'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Copied official link: https://parivahan.gov.in/'),
+        findsOneWidget,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
       await tester.scrollUntilVisible(
         find.text('Legal Awareness Categories'),
         200,

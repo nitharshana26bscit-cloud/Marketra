@@ -12,6 +12,7 @@ import '../../features/rights/presentation/basic_rights_screen.dart';
 import '../../features/rights/presentation/search_screen.dart';
 import '../../features/rights/presentation/topic_detail_screen.dart';
 import '../../features/rights/presentation/topic_list_screen.dart';
+import '../../features/traffic_rules/presentation/traffic_rules_screen.dart';
 import '../../features/welcome/presentation/welcome_screen.dart';
 import '../../features/women_rights/presentation/women_rights_screen.dart';
 
@@ -29,6 +30,7 @@ class AppRoutes {
   static const String womenRights = '/women-rights';
   static const String childrenRights = '/children-rights';
   static const String cyberSafety = '/cyber-safety';
+  static const String trafficRules = '/traffic-rules';
   static const String topicList = '/topics';
   static const String topicDetail = '/topic-detail';
   static const String helplines = '/helplines';
@@ -83,6 +85,11 @@ class AppRoutes {
       case cyberSafety:
         return MaterialPageRoute<void>(
           builder: (_) => const CyberSafetyScreen(),
+          settings: settings,
+        );
+      case trafficRules:
+        return MaterialPageRoute<void>(
+          builder: (_) => const TrafficRulesScreen(),
           settings: settings,
         );
       case topicList:
